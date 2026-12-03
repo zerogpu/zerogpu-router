@@ -1,8 +1,11 @@
 <p align="center">
-  <img src="https://zerogpu.ai/assets/zerogpu-logo-dark-sWHVe27f.webp" alt="ZeroGPU" width="160"/>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme-banner-night.png" />
+    <img src="./assets/readme-banner-day.png" alt="herogpu Router (formerly ZeroGPU)" width="100%" />
+  </picture>
 </p>
 
-<h1 align="center">ZeroGPU Router</h1>
+<h1 align="center">Herogpu Router (formerly ZeroGPU)</h1>
 
 <p align="center">
   <strong>Cut inference costs without dumbing down your agent.</strong><br/>
@@ -10,12 +13,12 @@
 </p>
 
 <p align="center">
-  <a href="https://platform.zerogpu.ai">
-    <img src="https://img.shields.io/badge/Platform-Dashboard-22c55e?style=for-the-badge" alt="Open ZeroGPU platform" />
+  <a href="https://platform.herogpu.com">
+    <img src="https://img.shields.io/badge/Platform-Dashboard-22c55e?style=for-the-badge" alt="Open herogpu platform" />
   </a>
   &nbsp;
-  <a href="https://www.zerogpu.ai">
-    <img src="https://img.shields.io/badge/Main-Website-22c55e?style=for-the-badge" alt="Open ZeroGPU platform" />
+  <a href="https://herogpu.com/">
+    <img src="https://img.shields.io/badge/Main-Website-22c55e?style=for-the-badge" alt="Open herogpu website" />
   </a>
 </p>
 
@@ -25,14 +28,14 @@
   <img src="https://img.shields.io/badge/status-beta-blue?style=flat-square" alt="Beta" />
   <a href="agents/openclaw/"><img src="https://img.shields.io/badge/OpenClaw-plugin-black?style=flat-square" alt="OpenClaw" /></a>
   <a href="agents/claude/"><img src="https://img.shields.io/badge/Claude_Code-setup-blue?style=flat-square" alt="Claude Code" /></a>
-  <a href="https://zerogpu.ai"><img src="https://img.shields.io/badge/website-zerogpu.ai-111827?style=flat-square" alt="Website" /></a>
+  <a href="https://herogpu.com/"><img src="https://img.shields.io/badge/website-herogpu.com-111827?style=flat-square" alt="Website" /></a>
 </p>
 
-## What is ZeroGPU Router?
+## What is herogpu Router?
 
-ZeroGPU Router is a smart task router for AI agents. It exposes task-specific skills (summarize, classify, extract JSON, and more) that shell out to the local `zerogpu` CLI, backed by small language models that run for a fraction of the cost of a frontier model. Its also called [HeroGPU](https://www.herogpu.com)
+Herogpu Router is a smart task router for AI agents. It exposes task-specific skills (summarize, classify, extract JSON, and more) that shell out to the local `zerogpu` CLI, backed by small language models that run for a fraction of the cost of a frontier model. Herogpu was formerly called ZeroGPU; the `zerogpu` CLI, package and plugin names stay as they are.
 
-Your agent keeps doing the heavy reasoning. The boring stuff gets routed to ZeroGPU.
+Your agent keeps doing the heavy reasoning. The boring stuff gets routed to herogpu.
 
 - **OpenClaw:** install the `zerogpu` CLI plus **`zerogpu-router`** (see [agents/openclaw/](agents/openclaw/)). Skills run locally through your agent's Bash tools.
 - **Claude Code:** install the `zerogpu` CLI plus the marketplace plugin and you get 29 auto-invoked skills plus a cost-savings readout (see [agents/claude/](agents/claude/)).
@@ -42,7 +45,7 @@ Your agent keeps doing the heavy reasoning. The boring stuff gets routed to Zero
 
 ## OpenClaw quick start
 
-You need a ZeroGPU API key. Grab it at [platform.zerogpu.ai](https://platform.zerogpu.ai).
+You need a herogpu API key. Grab it at [platform.herogpu.com](https://platform.herogpu.com).
 
 **1. Install the OpenClaw plugin** ([`zerogpu-router`](https://clawhub.ai/zerogpu/plugins/zerogpu-router)):
 
@@ -84,9 +87,9 @@ Next: loop in support leadership, send an updated enterprise quote by Friday.
 
 ## Claude Code quick start
 
-The Claude Code plugin ships 32 skills: 29 inference skills that Claude auto-invokes when your request matches ("summarize this", "extract the people and companies from this", "classify by sentiment and topic"), plus the manual `signin`, `status`, and `cost-savings` skills. You can also call any skill manually with `/zerogpu-router:<name>`. Run `/zerogpu-router:cost-savings` anytime to see how much you've saved by routing trivial work to ZeroGPU.
+The Claude Code plugin ships 32 skills: 29 inference skills that Claude auto-invokes when your request matches ("summarize this", "extract the people and companies from this", "classify by sentiment and topic"), plus the manual `signin`, `status`, and `cost-savings` skills. You can also call any skill manually with `/zerogpu-router:<name>`. Run `/zerogpu-router:cost-savings` anytime to see how much you've saved by routing trivial work to herogpu.
 
-Grab a ZeroGPU API key at [platform.zerogpu.ai](https://platform.zerogpu.ai), then:
+Grab a herogpu API key at [platform.herogpu.com](https://platform.herogpu.com), then:
 
 **1. Install the `zerogpu` CLI** (the plugin shells out to it):
 
@@ -132,7 +135,7 @@ Full walkthrough (prerequisites, every skill documented in detail, troubleshooti
 
 ## Routes
 
-ZeroGPU Router exposes thirty-two auto-invoked skills: twenty-nine task routes and three account utilities.
+Herogpu Router exposes thirty-two auto-invoked skills: twenty-nine task routes and three account utilities.
 
 **Chat and generation**
 
@@ -206,7 +209,7 @@ Every task skill prints the model's answer as plain text, and occasionally appen
 - [OpenClaw setup](agents/openclaw/README.md)
 - [Agent integrations index](agents/README.md)
 - [Claude Code setup](agents/claude/README.md)
-- [Platform dashboard](https://platform.zerogpu.ai)
+- [Platform dashboard](https://platform.herogpu.com)
 - [OpenClaw release guide](docs/OPENCLAW_PLUGIN_RELEASE_GUIDE.md)
 - [Claude Code release guide](docs/CLAUDE_PLUGIN_RELEASE_GUIDE.md)
 - [Contributing](CONTRIBUTING.md)
