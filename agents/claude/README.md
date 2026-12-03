@@ -1,8 +1,8 @@
-# ZeroGPU Router for Claude Code
+# Herogpu Router for Claude Code (formerly ZeroGPU Router)
 
-Offload cheap, well-defined NLP tasks (classification, summarization, entity & JSON extraction, transcription and speech, short chat) from Claude to ZeroGPU's edge-optimized small language models, directly from your Claude Code session.
+Offload cheap, well-defined NLP tasks (classification, summarization, entity & JSON extraction, transcription and speech, short chat) from Claude to herogpu's edge-optimized small language models, directly from your Claude Code session.
 
-Every ZeroGPU task is exposed as a Claude Code skill. Each skill names its own model and calls the `zerogpu` CLI's model-agnostic endpoint commands (`chat_completions`, `moderations`, `embeddings`), so the plugin keeps working when the CLI's model list changes. Claude auto-invokes the right skill when your request matches (e.g. "extract the people and companies from this", "summarize this article", "classify this by sentiment and topic"), or you can call any of them by name with `/zerogpu-router:<skill>`.
+Every herogpu task is exposed as a Claude Code skill. Each skill names its own model and calls the `zerogpu` CLI's model-agnostic endpoint commands (`chat_completions`, `moderations`, `embeddings`), so the plugin keeps working when the CLI's model list changes. Claude auto-invokes the right skill when your request matches (e.g. "extract the people and companies from this", "summarize this article", "classify this by sentiment and topic"), or you can call any of them by name with `/zerogpu-router:<skill>`.
 
 ---
 
@@ -15,7 +15,7 @@ Every ZeroGPU task is exposed as a Claude Code skill. Each skill names its own m
 | **Node.js ≥ 20** | Runs the `zerogpu` CLI | [nodejs.org](https://nodejs.org) |
 | **Claude Code** | Hosts the plugin | `npm install -g @anthropic-ai/claude-code` |
 | **`zerogpu` CLI ≥ 3.8.0** | Skills shell out to it | `npm install -g zerogpu-cli@latest` |
-| **ZeroGPU account** | API key | [zerogpu.ai](https://zerogpu.ai) |
+| **Herogpu account** | API key | [herogpu.com](https://herogpu.com/) |
 
 Verify the CLI is on your `PATH` and current:
 
@@ -125,11 +125,11 @@ Call any skill explicitly with `/zerogpu-router:<name> <args>`:
 
 ## Skills in detail
 
-Each skill below documents what it does, which ZeroGPU model it runs, how to invoke it, what arguments it accepts, and what the output looks like. All inference skills auto-invoke when Claude detects a matching request; `signin`, `status`, and `cost-savings` are manual-only.
+Each skill below documents what it does, which herogpu model it runs, how to invoke it, what arguments it accepts, and what the output looks like. All inference skills auto-invoke when Claude detects a matching request; `signin`, `status`, and `cost-savings` are manual-only.
 
 ### `/zerogpu-router:signin`
 
-Sign in to ZeroGPU and persist your credentials so every subsequent skill call works without re-prompting.
+Sign in to herogpu and persist your credentials so every subsequent skill call works without re-prompting.
 
 - **Manual only** (not auto-invoked by Claude)
 - **Wraps:** `zerogpu login`
@@ -158,7 +158,7 @@ On success the API key is written to your config file, and `ZEROGPU_API_KEY` is 
 
 ### `/zerogpu-router:status`
 
-Show your current ZeroGPU sign-in status and the masked API key.
+Show your current herogpu sign-in status and the masked API key.
 
 - **Manual only**
 - **Wraps:** `zerogpu status`
@@ -175,7 +175,7 @@ Exit code is `0` when signed in, `1` when not. If you're not signed in, run `/ze
 
 ### `/zerogpu-router:cost-savings`
 
-Show how much you've saved by routing trivial tasks to ZeroGPU instead of Claude.
+Show how much you've saved by routing trivial tasks to herogpu instead of Claude.
 
 - **Manual only**
 - **Wraps:** `zerogpu cost_savings`
@@ -197,7 +197,7 @@ Routed calls:     58
 Since:            Apr 12, 2026
 ```
 
-Every routed call (chat, classify, extract, summarize, …) records the frontier-model tokens it offloaded and the estimated dollars saved, persisted in `~/.zerogpu/savings.json` alongside your credentials. **Token counts are actual** (the API's usage report). The **dollar figure is a rounded estimate** of the frontier-model spend avoided: what those exact tokens would have cost on the baseline model minus the real ZeroGPU cost. The baseline defaults to `claude-opus-4-8` and is overridable via the `ZEROGPU_SAVINGS_MODEL` environment variable (e.g. `claude-sonnet-4-6`).
+Every routed call (chat, classify, extract, summarize, …) records the frontier-model tokens it offloaded and the estimated dollars saved, persisted in `~/.zerogpu/savings.json` alongside your credentials. **Token counts are actual** (the API's usage report). The **dollar figure is a rounded estimate** of the frontier-model spend avoided: what those exact tokens would have cost on the baseline model minus the real herogpu cost. The baseline defaults to `claude-opus-4-8` and is overridable via the `ZEROGPU_SAVINGS_MODEL` environment variable (e.g. `claude-sonnet-4-6`).
 
 You don't have to ask: after some responses a short `💰 ZeroGPU savings so far: …` note appears automatically on a balanced cadence (≈ once every 4–5 routed calls, never twice in a row) so the running total stays visible without nagging.
 
@@ -207,11 +207,11 @@ Pass `--json` for the raw data, or `--reset` to clear the history.
 
 ### `/zerogpu-router:chat`
 
-The default ZeroGPU chat skill. Handles work the 1.2B edge models can't carry (long documents, multi-step instructions, harder general-knowledge questions) at a fraction of frontier-model cost.
+The default herogpu chat skill. Handles work the 1.2B edge models can't carry (long documents, multi-step instructions, harder general-knowledge questions) at a fraction of frontier-model cost.
 
 - **Model:** `gpt-oss-120b` (120B MoE, 131,072-token context)
 - **Wraps:** `zerogpu chat_completions -m gpt-oss-120b`
-- **When Claude auto-invokes:** you've signalled "use a ZeroGPU model" or "don't use Claude for this" and the task isn't one of the specialized skills below.
+- **When Claude auto-invokes:** you've signalled "use a herogpu model" or "don't use Claude for this" and the task isn't one of the specialized skills below.
 
 **Synopsis**
 
@@ -1016,7 +1016,7 @@ Turn text into a 384-dimensional vector for semantic search, RAG retrieval, clus
 **Example**
 
 ```text
-/zerogpu-router:embed "ZeroGPU runs high-volume inference tasks on small models at the edge."
+/zerogpu-router:embed "Herogpu runs high-volume inference tasks on small models at the edge."
 /zerogpu-router:embed "Long passage to index for retrieval..." -m bge-small-en-v1.5
 ```
 
@@ -1063,7 +1063,7 @@ Turn speech into text with the smallest model in the Whisper family, for high-vo
 
 It recognizes speech across many languages and can translate speech into English. At \$0.02 per minute of audio it is priced for high-volume transcription and bills nothing per token.
 
-This skill sends the request as text, which is what `zerogpu chat_completions` carries, so it cannot upload a recording on its own: the audio has to be supplied in the form the ZeroGPU API accepts for this model. See [docs.zerogpu.ai](https://docs.zerogpu.ai).
+This skill sends the request as text, which is what `zerogpu chat_completions` carries, so it cannot upload a recording on its own: the audio has to be supplied in the form the herogpu API accepts for this model. See [docs.herogpu.com](https://docs.herogpu.com).
 
 ---
 
@@ -1128,7 +1128,7 @@ Quick lookup table: all 32 skills at a glance.
 | `/zerogpu-router:summarize-llama-3-2-3b <text>` | Cheaper summaries with `llama-3.2-3b-instruct-fast` | `/zerogpu-router:summarize-llama-3-2-3b "The board met Thursday to review Q3 results..."` |
 | `/zerogpu-router:moderate <text>` | Safety verdict across OpenAI's 13 categories | `/zerogpu-router:moderate "Screen this user comment before we publish it."` |
 | `/zerogpu-router:moderate-llama <text>` | Safe/unsafe verdict with policy categories via `llama-guard-4-12b` | `/zerogpu-router:moderate-llama "Screen this whole support transcript."` |
-| `/zerogpu-router:embed <text> [-m …]` | 384-dim embedding for search, RAG, dedupe | `/zerogpu-router:embed "ZeroGPU runs inference at the edge." -m bge-small-en-v1.5` |
+| `/zerogpu-router:embed <text> [-m …]` | 384-dim embedding for search, RAG, dedupe | `/zerogpu-router:embed "Herogpu runs inference at the edge." -m bge-small-en-v1.5` |
 | `/zerogpu-router:transcribe <request>` | Speech to text via `whisper-tiny` | `/zerogpu-router:transcribe "Transcribe this call segment."` |
 | `/zerogpu-router:speak <text>` | Text to speech via `chatterbox-nano` | `/zerogpu-router:speak "Read this release note aloud."` |
 
@@ -1153,7 +1153,7 @@ For the options the skills pass to the CLI (`-m`, `-i`, `--metadata`, `--raw`), 
 ## Additional documentation
 
 - [`CHANGELOG.md`](./CHANGELOG.md): version history
-- [ZeroGPU platform](https://zerogpu.ai): account, billing, model catalog
+- [herogpu platform](https://herogpu.com/): account, billing, model catalog
 - [Claude Code plugins](https://docs.claude.com/en/plugins): how plugins work in Claude Code
 
 ## License

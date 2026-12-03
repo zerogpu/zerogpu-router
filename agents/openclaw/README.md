@@ -1,10 +1,10 @@
 # OpenClaw Integration
 
-Use ZeroGPU Router with your OpenClaw agent to route your AI tasks to open-weight and small language models and cut inference costs. This page is a quick entry point; see the plugin README for the full guide.
+Use herogpu Router with your OpenClaw agent to route your AI tasks to open-weight and small language models and cut inference costs. This page is a quick entry point; see the plugin README for the full guide.
 
 ## Quick start
 
-Get an API key at [platform.zerogpu.ai](https://platform.zerogpu.ai), then:
+Get an API key at [platform.herogpu.com](https://platform.herogpu.com), then:
 
 ```sh
 npm install -g zerogpu-cli@latest                 # the CLI the skills shell out to (3.8.0+)
