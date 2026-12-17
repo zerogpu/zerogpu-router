@@ -19,7 +19,7 @@ Your OpenClaw agent keeps doing the heavy reasoning. Routine tasks get offloaded
 
 Our open-weight models are the most cost-effective on the market right now. You'll find models here you won't see anywhere else, and we add roughly one a day.
 
-- **29 task-specific skills:** `zerogpu-summarize`, `classify-iab`, `extract-json`, `zerogpu-transcribe`, and more
+- **37 task-specific skills:** `zerogpu-summarize`, `classify-iab`, `extract-json`, `zerogpu-transcribe`, and more
 - **Nothing to host or register:** each skill shells out to the local `zerogpu` CLI through the agent's `exec` tool
 - **Unaffected by CLI model updates:** each skill names its own model and calls the CLI's model-agnostic `chat_completions`, `moderations`, or `embeddings` command
 - **Savings you can see:** every call logs its model, usage, and a real dollar figure
@@ -110,6 +110,7 @@ model: deberta-v3-small · 61 tokens in
 | `classify-zero-shot` | Classify against a flat label list | `deberta-v3-small` |
 | `classify-structured` | Multi-axis schema classification | `gliner2.5-base-v1` |
 | `classify-decisions` | Dynamic-label decisions, intent and routing | `gliner2.5-decide-v1` |
+| `classify-d1-2` | Yes/no, choice and score questions with calibrated probabilities | `d1.2` |
 
 **Extraction**
 
@@ -126,17 +127,23 @@ model: deberta-v3-small · 61 tokens in
 |---|---|---|
 | `zerogpu-summarize` | TL;DRs, abstracts, meeting summaries | `llama-3.1-8b-instruct-fast` |
 | `summarize-llama-3-2-3b` | Cheaper summaries at 3B parameters | `llama-3.2-3b-instruct-fast` |
+| `summarize-gpt` | Cheapest summaries, with reasoning | `gpt-oss-20b` |
 | `chat` | Default chat: long context, multi-step instructions | `gpt-oss-120b` |
-| `chat-liquid` | Fastest, cheapest chat replies | `LFM2.5-1.2B-Instruct` |
-| `chat-thinking` | Short chat replies with a visible reasoning trace | `LFM2.5-1.2B-Thinking` |
 | `chat-qwen` | Multilingual chat, 100+ languages | `qwen3-30b-a3b-fp8` |
 | `chat-qwen3-6-35b-a3b` | Content extraction and agent workflows, 16K-token context | `qwen3.6-35b-a3b` |
 | `chat-deepseek-v4-1-flash` | 1M-token context with higher-effort reasoning and function calling | `deepseek-v4.1-flash` |
-| `chat-glm-5-3-flash` | Coding and long-horizon agents, cheapest 1M-token context | `glm-5.3-flash` |
+| `chat-glm-5-3-flash` | Coding and long-horizon agents, 1M-token context | `glm-5.3-flash` |
 | `chat-gpt-4-1-mini` | 1M-token context, instruction following and tool calling | `gpt-4.1-mini` |
 | `chat-gpt-5-6-luna` | Cost-optimized high-volume chat, 272K-token context | `gpt-5.6-luna` |
 | `chat-gpt-5-4-nano` | High-volume, latency-sensitive routing and extraction, 400K-token context | `gpt-5.4-nano` |
 | `chat-gpt-6-luna` | Most efficient GPT-6, 272K-token context | `gpt-6-luna` |
+| `chat-deepseek` | Pinned DeepSeek V4.1 Flash snapshot, 1M-token context | `deepseek-v4.1-flash-1017` |
+| `chat-mimo` | Everyday chat, long documents and agentic tool use, 1M-token context | `mimo-v2.6-flash` |
+| `chat-inkling` | Agentic and high-volume chat, cheapest 1M-token context | `inkling-2-mini` |
+| `chat-ternary` | Reasoning, coding and math, 262K-token context | `ternary-bonsai-2-27b` |
+| `chat-gemma` | General assistant tasks and summarisation, 262K-token context | `gemma-4-31b-it` |
+| `chat-gemma-4-26b-a4b-it` | Cheaper Gemma 4 MoE chat, 262K-token context | `gemma-4-26b-a4b-it` |
+| `chat-unlimited-ocr` | OCR and document parsing to Markdown | `unlimited-ocr` |
 | `decide-tools` | Pick the right tool for a request and generate its arguments | `zlm-v1-tool-decisions` |
 
 **Moderation and embeddings**
@@ -153,6 +160,7 @@ model: deberta-v3-small · 61 tokens in
 |---|---|---|
 | `zerogpu-transcribe` | Speech to text for voice agents, meetings, subtitles | `whisper-tiny` |
 | `zerogpu-speak` | Text to speech with expressive delivery and voice cloning | `chatterbox-nano` |
+| `speak-chatterbox` | Expressive English text to speech on the larger Chatterbox | `chatterbox` |
 
 **Account**
 
@@ -170,7 +178,7 @@ Live dashboard at **[platform.herogpu.com](https://platform.herogpu.com)**: toke
 
 ## Data & privacy
 
-**These skills are not local processing.** Every content skill (`zerogpu-summarize`, `summarize-llama-3-2-3b`, `classify-*`, `extract-*`, `decide-tools`, `moderate`, `moderate-llama`, `embed`, `chat`, `chat-liquid`, `chat-thinking`, `chat-qwen`, `chat-qwen3-6-35b-a3b`, `chat-deepseek-v4-1-flash`, `chat-glm-5-3-flash`, `chat-gpt-4-1-mini`, `chat-gpt-5-6-luna`, `chat-gpt-5-4-nano`, `chat-gpt-6-luna`, `zerogpu-transcribe`, `zerogpu-speak`) passes the text you supply to the local `zerogpu` CLI, which transmits it over the network to herogpu's hosted models. The CLI runs locally; the inference does not.
+**These skills are not local processing.** Every content skill (`zerogpu-summarize`, `summarize-llama-3-2-3b`, `summarize-gpt`, `classify-*`, `extract-*`, `decide-tools`, `moderate`, `moderate-llama`, `embed`, `chat`, `chat-qwen`, `chat-qwen3-6-35b-a3b`, `chat-deepseek-v4-1-flash`, `chat-glm-5-3-flash`, `chat-gpt-4-1-mini`, `chat-gpt-5-6-luna`, `chat-gpt-5-4-nano`, `chat-gpt-6-luna`, `chat-deepseek`, `chat-mimo`, `chat-inkling`, `chat-ternary`, `chat-gemma`, `chat-gemma-4-26b-a4b-it`, `chat-unlimited-ocr`, `zerogpu-transcribe`, `zerogpu-speak`, `speak-chatterbox`) passes the text you supply to the local `zerogpu` CLI, which transmits it over the network to herogpu's hosted models. The CLI runs locally; the inference does not.
 
 Before using these skills:
 

@@ -1,5 +1,37 @@
 # Changelog
 
+## 5.3.0
+
+Model catalog sync: the ZeroGPU API stopped serving `LFM2.5-1.2B-Instruct` and `LFM2.5-1.2B-Thinking`, so `chat-liquid` and `chat-thinking` are gone — they failed on every call — and ten models it now serves get skills, among them three more 1M-token chat models, the plugin's first OCR route, and a cheaper summarizer. Several prices had also moved: `chat-deepseek-v4-1-flash` was advertising three times its real input price, and `decide-tools`, `extract-signals`, and `moderate` now bill nothing on output, which changes how they compare to the models around them. Skill names and arguments are unchanged apart from the notes below.
+
+### Added
+
+- **`chat-deepseek`.** Calls `deepseek-v4.1-flash-1017`, the pinned 1017 snapshot of DeepSeek V4.1 Flash, so outputs stay stable — the same 1,048,576-token context and \$0.10 / \$0.50 per 1M input/output tokens as `chat-deepseek-v4-1-flash`.
+- **`chat-mimo`.** Calls `mimo-v2.6-flash`, Xiaomi's open-source 309B foundation model, for everyday chat, long-document analysis, agentic tool use, and fast high-volume inference over a 1,048,576-token context, at \$0.10 / \$0.28 per 1M input/output tokens.
+- **`chat-inkling`.** Calls `inkling-2-mini`, Thinking Machines Lab's open-weight multimodal looped transformer (3.4B active of 26.4B), for agentic tool use, long documents, and high-volume chat over a 1,048,576-token context. At \$0.05 / \$0.25 per 1M input/output tokens it is now the cheapest 1M-context model on the platform. The skill sends text, so image prompts are out of its reach.
+- **`chat-ternary`.** Calls `ternary-bonsai-2-27b`, PrismML's 27B reasoning model derived from Qwen3.8-27B, for coding, mathematics, tool calling, and long-document reasoning over a 262,144-token context, at \$0.10 / \$0.60 per 1M input/output tokens.
+- **`chat-gemma` and `chat-gemma-4-26b-a4b-it`.** Call Google DeepMind's Gemma 4 instruct models over a 262,144-token context: `gemma-4-31b-it` (31B dense, \$0.20 / \$0.40 per 1M input/output tokens) for general assistant tasks and summarisation, and `gemma-4-26b-a4b-it` (25.2B MoE, \$0.10 / \$0.40) at half the input price.
+- **`chat-unlimited-ocr`.** Calls `unlimited-ocr`, Baidu's 3B OCR and document-parsing model, which turns PDFs, scans, and images into clean Markdown. \$0.001 per page, billing nothing per token. The skill sends the request as text, so it cannot upload a local document on its own — the document has to be supplied in the form the ZeroGPU API accepts for this model.
+- **`summarize-gpt`.** Calls `gpt-oss-20b`, OpenAI's open-weight 21B (3.6B active) reasoning model, with the same summarization prompt and 131,072-token context as `zerogpu-summarize`. At \$0.02 / \$0.10 per 1M input/output tokens it is the cheapest summarizer, under a seventh of `zerogpu-summarize` on input.
+- **`speak-chatterbox`.** Calls `chatterbox`, the original 0.5B Resemble AI Chatterbox model, for expressive English text-to-speech with zero-shot voice cloning. \$0.015 per minute of generated audio, half again as much as `zerogpu-speak`, billing nothing per token.
+- **`classify-d1-2`.** Calls `d1.2`, LiquidAI's decision model, which answers named yes/no, choice, and score questions in a single forward pass with calibrated probabilities, over a 65,536-token context, at \$0.04 per 1M input tokens and nothing on output. The API documents this model under its `/v1/systemone` endpoint, while the skill calls it through `zerogpu chat_completions`.
+- Task-specific skill count goes from 29 to 39 with these ten — 27 to 37 net of the removals below.
+
+### Changed
+
+- **`chat-deepseek-v4-1-flash`: \$0.10 / \$0.50 per 1M input/output tokens, not \$0.30 / \$1.20.** Corrected in its description, which the agent matches on, and in the README. It now costs less than `chat` rather than twice as much, matches `chat-glm-5-3-flash` on input, and is a quarter of `chat-gpt-4-1-mini` on input.
+- **`chat-glm-5-3-flash`: \$0.10 / \$0.30 per 1M input/output tokens, not \$0.10 / \$0.35.** It no longer calls itself the cheapest 1M-context model — `chat-inkling` is — and its description now compares it with `chat-deepseek-v4-1-flash` on the new prices.
+- **`chat-gpt-4-1-mini` no longer compares itself with "the three 1M-context models" or the 1.2B edge models.** It is still the priciest 1M-context model and the most expensive model on the platform; its ratios against `chat-glm-5-3-flash` and `chat-deepseek-v4-1-flash` were recomputed.
+- **`classify-decisions`: \$0.01 per 1M input tokens, not \$0.004.** Still the cheapest classifier on the platform, now half `classify-structured` on input rather than a fifth.
+- **`decide-tools`: \$0.04 per 1M input tokens and nothing on output, not \$0.05 / \$0.15.** About a quarter of `chat` on input.
+- **`extract-signals`: \$0.02 per 1M input tokens and nothing on output, not \$0.04 / \$0.10.**
+- **`moderate`: \$0.04 per 1M input tokens and nothing on output, not \$0.10 / \$0.15.** `moderate-llama` (\$0.18 / \$0.18) now costs four and a half times as much on input rather than under twice.
+- **`chat` and `chat-qwen` no longer point to `chat-liquid`, `chat-thinking`, or the 1.2B edge models.**
+
+### Removed
+
+- **`chat-liquid` and `chat-thinking`.** `LFM2.5-1.2B-Instruct` and `LFM2.5-1.2B-Thinking` are no longer served by the ZeroGPU API, so both skills failed on every call. Task-specific skill count goes from 29 to 27 before the additions above.
+
 ## 5.2.0
 
 Model catalog sync: the ZeroGPU API no longer serves four models the plugin called, so `chat-deepseek`, `chat-glm`, `extract-pii`, and `redact-pii` are gone — they failed on every call — and twelve models it now serves get skills: the GPT-4.1, GPT-5.4, GPT-5.6, and GPT-6 chat lines, `glm-5.3-flash`, `qwen3.6-35b-a3b`, a cheaper summarizer, multilingual entity extraction, decision routing, tool selection, and speech in both directions. `moderate` and `extract-signals` were quoting prices a fifth and a half of what the API charges, and `chat` was still sending long inputs to two models that no longer exist. Skill names and arguments are unchanged apart from the notes below.

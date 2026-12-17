@@ -1,6 +1,6 @@
 ---
 name: chat-gpt-4-1-mini
-description: Chat with gpt-4.1-mini, OpenAI's fast, cost-efficient GPT-4.1 model, strong at instruction following and tool calling across a 1M-token context window at low latency, with function calling and structured outputs. Use for coding, chat, reasoning, RAG, summarization, and translation over very large inputs where instruction fidelity and tool calling matter more than price. It is the priciest of the three 1M-context models, and the most expensive model on the platform.
+description: Chat with gpt-4.1-mini, OpenAI's fast, cost-efficient GPT-4.1 model, strong at instruction following and tool calling across a 1M-token context window at low latency, with function calling and structured outputs. Use for coding, chat, reasoning, RAG, summarization, and translation over very large inputs where instruction fidelity and tool calling matter more than price. It is the priciest of the 1M-context models, and the most expensive model on the platform.
 argument-hint: "<text> [-i <instructions>]"
 allowed-tools: Bash(zerogpu chat_completions *)
 metadata:
@@ -25,7 +25,7 @@ ZGPU_END_OF_INPUT
 
 If the user supplied system instructions, add `-i '<instructions>'` after the model flag, writing any `'` inside them as `'\''`.
 
-At \$0.40 / \$1.60 per 1M input/output tokens this is the priciest of the three 1M-context models on the platform — four times `chat-glm-5-3-flash` on input and over four times on output, and a third again as much as `chat-deepseek-v4-1-flash` on both. It is the most expensive model on the platform, roughly 2.7x `chat` on input and output alike and twenty times the 1.2B edge models on input. Prefer it when instruction following and tool calling matter more than price.
+At \$0.40 / \$1.60 per 1M input/output tokens this is the priciest of the 1M-context models on the platform — four times `chat-glm-5-3-flash` on input and over five times on output, and four times `chat-deepseek-v4-1-flash` on input and over three times on output. It is the most expensive model on the platform, roughly 2.7x `chat` on input and output alike. Prefer it when instruction following and tool calling matter more than price.
 
 Output is the assistant's answer as plain text. Relay the answer as-is — do not rewrite or expand it.
 

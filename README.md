@@ -135,26 +135,32 @@ Full walkthrough (prerequisites, every skill documented in detail, troubleshooti
 
 ## Routes
 
-Herogpu Router exposes thirty-two auto-invoked skills: twenty-nine task routes and three account utilities.
+Herogpu Router exposes thirty auto-invoked skills: twenty-seven task routes and three account utilities.
 
 **Chat and generation**
 
 | Skill | Workload | Model |
 |---|---|---|
 | `chat` | Default chat: long context, multi-step instructions | `gpt-oss-120b` |
-| `chat-liquid` | Fastest, cheapest chat replies | `LFM2.5-1.2B-Instruct` |
-| `chat-thinking` | Short chat replies with a visible reasoning trace | `LFM2.5-1.2B-Thinking` |
 | `chat-qwen` | Multilingual chat, 100+ languages | `qwen3-30b-a3b-fp8` |
 | `chat-qwen3-6-35b-a3b` | Multimodal chat over text, images, and video | `qwen3.6-35b-a3b` |
 | `chat-deepseek-v4-1-flash` | 1M-token context with higher-effort reasoning and function calling | `deepseek-v4.1-flash` |
-| `chat-glm-5-3-flash` | Coding and long-horizon agents, cheapest 1M-token context | `glm-5.3-flash` |
+| `chat-glm-5-3-flash` | Coding and long-horizon agents, 1M-token context | `glm-5.3-flash` |
 | `chat-gpt-4-1-mini` | 1M-token context, instruction following and tool calling | `gpt-4.1-mini` |
 | `chat-gpt-5-6-luna` | Cost-optimized high-volume chat, 272K-token context | `gpt-5.6-luna` |
 | `chat-gpt-5-4-nano` | High-volume, latency-sensitive routing and extraction, 400K-token context | `gpt-5.4-nano` |
 | `chat-gpt-6-luna` | Most efficient GPT-6, 272K-token context | `gpt-6-luna` |
+| `chat-deepseek` | Pinned DeepSeek V4.1 Flash snapshot, 1M-token context | `deepseek-v4.1-flash-1017` |
+| `chat-mimo` | Everyday chat, long documents and agentic tool use, 1M-token context | `mimo-v2.6-flash` |
+| `chat-inkling` | Agentic and high-volume chat, cheapest 1M-token context | `inkling-2-mini` |
+| `chat-ternary` | Reasoning, coding and math, 262K-token context | `ternary-bonsai-2-27b` |
+| `chat-gemma` | General assistant tasks and summarisation, 262K-token context | `gemma-4-31b-it` |
+| `chat-gemma-4-26b-a4b-it` | Cheaper Gemma 4 MoE chat, 262K-token context | `gemma-4-26b-a4b-it` |
+| `chat-unlimited-ocr` | OCR and document parsing to Markdown | `unlimited-ocr` |
 | `decide-tools` | Pick the right tool for a request and generate its arguments | `zlm-v1-tool-decisions` |
 | `summarize` | TL;DRs, abstracts, meeting note summaries | `llama-3.1-8b-instruct-fast` |
 | `summarize-llama-3-2-3b` | Cheaper summaries at 3B parameters | `llama-3.2-3b-instruct-fast` |
+| `summarize-gpt` | Cheapest summaries, with reasoning | `gpt-oss-20b` |
 
 On OpenClaw this skill is named **`zerogpu-summarize`** — OpenClaw bundles its own `summarize` skill (for URLs, videos, and PDFs), and two skills cannot share a name. The `transcribe` and `speak` skills carry the same `zerogpu-` prefix there, for the same reason. Skill names are otherwise identical across both agents.
 
@@ -168,6 +174,7 @@ On OpenClaw this skill is named **`zerogpu-summarize`** — OpenClaw bundles its
 | `classify-zero-shot` | Classify against a flat label list | `deberta-v3-small` |
 | `classify-structured` | Multi-axis schema classification | `gliner2.5-base-v1` |
 | `classify-decisions` | Dynamic-label decisions, intent and routing | `gliner2.5-decide-v1` |
+| `classify-d1-2` | Yes/no, choice and score questions with calibrated probabilities | `d1.2` |
 
 **Extraction and PII**
 
@@ -192,6 +199,7 @@ On OpenClaw this skill is named **`zerogpu-summarize`** — OpenClaw bundles its
 |---|---|---|
 | `transcribe` | Speech to text for voice agents, meetings, subtitles | `whisper-tiny` |
 | `speak` | Text to speech with expressive delivery and voice cloning | `chatterbox-nano` |
+| `speak-chatterbox` | Expressive English text to speech on the larger Chatterbox | `chatterbox` |
 
 **Account** (manual only): `signin`, `status`, `cost-savings`.
 
