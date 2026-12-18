@@ -1,6 +1,6 @@
 ---
 name: chat-deepseek-v4-1-flash
-description: Chat with deepseek-v4.1-flash, a sparse MoE model on DeepSeek's Causal Encoder-Decoder architecture (8B active on input, 16B on output) with a 1M-token context window. Use for large codebases, long documents, extended conversations, and multi-step agent tasks that want higher-effort reasoning or function calling. Costs two thirds of chat on input and five sixths on output, over eight times its context.
+description: Chat with deepseek-v4.1-flash, a sparse MoE model on DeepSeek's Causal Encoder-Decoder architecture (8B active on input, 16B on output) with a 1M-token context window. Use for large codebases, long documents, extended conversations, and multi-step agent tasks that want higher-effort reasoning or function calling. It is the model chat calls by default, at the same price and context.
 argument-hint: "<text> [-i <instructions>]"
 allowed-tools: Bash(zerogpu chat_completions *)
 metadata:

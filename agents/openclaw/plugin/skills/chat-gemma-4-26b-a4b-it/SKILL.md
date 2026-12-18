@@ -25,7 +25,7 @@ ZGPU_END_OF_INPUT
 
 If the user supplied system instructions, add `-i '<instructions>'` after the model flag, writing any `'` inside them as `'\''`.
 
-At \$0.10 / \$0.40 per 1M input/output tokens over a 262,144-token context, this costs half `chat-gemma` on input and the same on output, and two thirds of `chat` on input and output alike, for twice its window.
+At \$0.10 / \$0.40 per 1M input/output tokens over a 262,144-token context, this costs half `chat-gemma` on input and the same on output, and matches `chat` on input at four fifths of its output price, over about a quarter of its window.
 
 Output is the assistant's answer as plain text — the model's reasoning trace comes back in a separate field and is not printed. Relay the answer as-is — do not rewrite or expand it.
 

@@ -1,5 +1,5 @@
 ---
-name: summarize-gpt
+name: summarize-20b
 description: Summarize a plain-text passage using gpt-oss-20b, OpenAI's open-weight 21B (3.6B active) reasoning model, over a 131K-token context. Use when the user asks to summarize, condense, TL;DR, or give the gist of text already in the conversation, including summaries that need reasoning or answers drawn from supplied context, and cost matters — it is the cheapest summarization model on the platform, under a seventh of zerogpu-summarize on input. Not for URLs, YouTube links, podcasts, PDFs, or local files — the bundled `summarize` skill handles those.
 argument-hint: "<text>"
 allowed-tools: Bash(zerogpu chat_completions *)

@@ -25,7 +25,7 @@ ZGPU_END_OF_INPUT
 
 If the user supplied system instructions, add `-i '<instructions>'` after the model flag, writing any `'` inside them as `'\''`.
 
-At \$0.20 / \$1.20 per 1M input/output tokens this costs twice `chat-gpt-6-luna` on input and over twice on output, over the same 272K-token window, and a third more than `chat` on input with twice its output price. For a prompt that fits in 131K tokens, `chat` is cheaper on both.
+At \$0.20 / \$1.20 per 1M input/output tokens this costs twice `chat-gpt-6-luna` on input and over twice on output, over the same 272K-token window, and twice `chat` on input and over twice on output. `chat`, over a 1M-token window, is cheaper on both.
 
 Output is the assistant's answer as plain text — the model's reasoning trace comes back in a separate field and is not printed. Relay the answer as-is — do not rewrite or expand it.
 

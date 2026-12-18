@@ -1,6 +1,6 @@
 ---
 name: chat-mimo
-description: Chat with mimo-v2.6-flash, Xiaomi's open-source 309B foundation model, over a 1M-token context window. Use for everyday chat and Q&A, long-document analysis, agentic tool use, and fast high-volume inference. It costs two thirds of chat on input and under half on output, over eight times its context.
+description: Chat with mimo-v2.6-flash, Xiaomi's open-source 309B foundation model, over a 1M-token context window. Use for everyday chat and Q&A, long-document analysis, agentic tool use, and fast high-volume inference. It matches chat on input and costs just over half its output price, over the same 1M-token window.
 argument-hint: "<text> [-i <instructions>]"
 allowed-tools: Bash(zerogpu chat_completions *)
 metadata:
@@ -25,7 +25,7 @@ ZGPU_END_OF_INPUT
 
 If the user supplied system instructions, add `-i '<instructions>'` after the model flag, writing any `'` inside them as `'\''`.
 
-At \$0.10 / \$0.28 per 1M input/output tokens over a 1,048,576-token context, this matches `chat-glm-5-3-flash` on input and costs marginally less on output, and is two thirds of `chat` on input and under half on output.
+At \$0.10 / \$0.28 per 1M input/output tokens over a 1,048,576-token context, this matches `chat-glm-5-3-flash` on input and costs marginally less on output, and matches `chat` on input at just over half its output price.
 
 Output is the assistant's answer as plain text — the model's reasoning trace comes back in a separate field and is not printed. Relay the answer as-is — do not rewrite or expand it.
 

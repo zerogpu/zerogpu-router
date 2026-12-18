@@ -141,7 +141,7 @@ Herogpu Router exposes thirty auto-invoked skills: twenty-seven task routes and 
 
 | Skill | Workload | Model |
 |---|---|---|
-| `chat` | Default chat: long context, multi-step instructions | `gpt-oss-120b` |
+| `chat` | Default chat: long context, multi-step instructions | `deepseek-v4.1-flash`, `gpt-oss-120b` |
 | `chat-qwen` | Multilingual chat, 100+ languages | `qwen3-30b-a3b-fp8` |
 | `chat-qwen3-6-35b-a3b` | Multimodal chat over text, images, and video | `qwen3.6-35b-a3b` |
 | `chat-deepseek-v4-1-flash` | 1M-token context with higher-effort reasoning and function calling | `deepseek-v4.1-flash` |
@@ -156,11 +156,10 @@ Herogpu Router exposes thirty auto-invoked skills: twenty-seven task routes and 
 | `chat-ternary` | Reasoning, coding and math, 262K-token context | `ternary-bonsai-2-27b` |
 | `chat-gemma` | General assistant tasks and summarisation, 262K-token context | `gemma-4-31b-it` |
 | `chat-gemma-4-26b-a4b-it` | Cheaper Gemma 4 MoE chat, 262K-token context | `gemma-4-26b-a4b-it` |
-| `chat-unlimited-ocr` | OCR and document parsing to Markdown | `unlimited-ocr` |
 | `decide-tools` | Pick the right tool for a request and generate its arguments | `zlm-v1-tool-decisions` |
 | `summarize` | TL;DRs, abstracts, meeting note summaries | `llama-3.1-8b-instruct-fast` |
 | `summarize-llama-3-2-3b` | Cheaper summaries at 3B parameters | `llama-3.2-3b-instruct-fast` |
-| `summarize-gpt` | Cheapest summaries, with reasoning | `gpt-oss-20b` |
+| `summarize-20b` | Cheapest summaries, with reasoning | `gpt-oss-20b` |
 
 On OpenClaw this skill is named **`zerogpu-summarize`** — OpenClaw bundles its own `summarize` skill (for URLs, videos, and PDFs), and two skills cannot share a name. The `transcribe` and `speak` skills carry the same `zerogpu-` prefix there, for the same reason. Skill names are otherwise identical across both agents.
 
@@ -174,7 +173,6 @@ On OpenClaw this skill is named **`zerogpu-summarize`** — OpenClaw bundles its
 | `classify-zero-shot` | Classify against a flat label list | `deberta-v3-small` |
 | `classify-structured` | Multi-axis schema classification | `gliner2.5-base-v1` |
 | `classify-decisions` | Dynamic-label decisions, intent and routing | `gliner2.5-decide-v1` |
-| `classify-d1-2` | Yes/no, choice and score questions with calibrated probabilities | `d1.2` |
 
 **Extraction and PII**
 

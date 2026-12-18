@@ -1,7 +1,7 @@
 {
   "id": "zerogpu-router",
   "name": "ZeroGPU Router",
-  "description": "Route your AI tasks (classification, summarization, extraction, speech, OCR, chat) to ZeroGPU's open-weight and small language models via the ZeroGPU CLI. OpenAI-compatible and pay-as-you-go.",
+  "description": "Route your AI tasks (classification, summarization, extraction, speech, chat) to ZeroGPU's open-weight and small language models via the ZeroGPU CLI. OpenAI-compatible and pay-as-you-go.",
   "icon": "https://avatars.githubusercontent.com/u/242287374?v=4",
   "version": "5.3.0",
   "skills": [
@@ -20,9 +20,7 @@
     "./skills/chat-qwen",
     "./skills/chat-qwen3-6-35b-a3b",
     "./skills/chat-ternary",
-    "./skills/chat-unlimited-ocr",
     "./skills/classify-decisions",
-    "./skills/classify-d1-2",
     "./skills/classify-domain",
     "./skills/classify-iab",
     "./skills/classify-iab-enriched",
@@ -41,7 +39,7 @@
     "./skills/speak-chatterbox",
     "./skills/status",
     "./skills/summarize-llama-3-2-3b",
-    "./skills/summarize-gpt",
+    "./skills/summarize-20b",
     "./skills/zerogpu-speak",
     "./skills/zerogpu-summarize",
     "./skills/zerogpu-transcribe"
