@@ -22,7 +22,7 @@ ZGPU_END_OF_INPUT
 
 Output is a JSON object holding the chosen option per decision head.
 
-At \$0.004 per 1M input tokens, billing nothing on output, this is the cheapest classifier on the platform — a fifth of `/zerogpu-router:classify-structured` on input. Prefer `classify-structured` when you want a schema-shaped classification, and this skill when you are routing or triaging at volume.
+At \$0.01 per 1M input tokens, billing nothing on output, this is the cheapest classifier on the platform — half `/zerogpu-router:classify-structured` on input. Prefer `classify-structured` when you want a schema-shaped classification, and this skill when you are routing or triaging at volume.
 
 Savings note: only if the command output literally contains a line starting with `💰 ZeroGPU savings`, append that exact line, unchanged, as the last line of your reply. If no such line is present, say nothing about savings and do not mention or suggest `/zerogpu-router:cost-savings` — this note is intentionally occasional, not shown every time.
 

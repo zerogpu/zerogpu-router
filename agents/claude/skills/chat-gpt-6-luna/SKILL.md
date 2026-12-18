@@ -13,7 +13,7 @@ $ARGUMENTS
 ZGPU_END_OF_INPUT
 ```
 
-At \$0.10 / \$0.50 per 1M input/output tokens this costs half `/zerogpu-router:chat-gpt-5-6-luna` on input and under half on output, over the same 272K-token window, and two thirds of `/zerogpu-router:chat` on input for a window twice as large. Prefer it over `chat-gpt-5-6-luna` unless the task specifically wants GPT-5.6's behaviour.
+At \$0.10 / \$0.50 per 1M input/output tokens this costs half `/zerogpu-router:chat-gpt-5-6-luna` on input and under half on output, over the same 272K-token window, and the same as `/zerogpu-router:chat` on input and output alike, over about a quarter of its window. Prefer it over `chat-gpt-5-6-luna` unless the task specifically wants GPT-5.6's behaviour.
 
 Output is the assistant's answer as plain text. Relay the answer as-is — do not rewrite or expand it.
 
