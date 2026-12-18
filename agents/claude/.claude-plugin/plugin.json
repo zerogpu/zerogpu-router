@@ -3,7 +3,7 @@
   "name": "zerogpu-router",
   "displayName": "ZeroGPU Router",
   "version": "3.4.0",
-  "description": "Offload cheap AI tasks (classification, entity/JSON extraction, transcription and speech, OCR, small-model chat) to ZeroGPU small/nano models, and see the cost you save by doing so.",
+  "description": "Offload cheap AI tasks (classification, entity/JSON extraction, transcription and speech, small-model chat) to ZeroGPU small/nano models, and see the cost you save by doing so.",
   "author": {
     "name": "ZeroGPU",
     "email": "hello@zerogpu.ai",

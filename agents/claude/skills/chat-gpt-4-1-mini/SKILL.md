@@ -13,7 +13,7 @@ $ARGUMENTS
 ZGPU_END_OF_INPUT
 ```
 
-At \$0.40 / \$1.60 per 1M input/output tokens this is the priciest of the 1M-context models on the platform — four times `/zerogpu-router:chat-glm-5-3-flash` on input and over five times on output, and four times `/zerogpu-router:chat-deepseek-v4-1-flash` on input and over three times on output. It is the most expensive model on the platform, roughly 2.7x `/zerogpu-router:chat` on input and output alike. Prefer it when instruction following and tool calling matter more than price.
+At \$0.40 / \$1.60 per 1M input/output tokens this is the priciest of the 1M-context models on the platform — four times `/zerogpu-router:chat-glm-5-3-flash` on input and over five times on output, and four times `/zerogpu-router:chat-deepseek-v4-1-flash` on input and over three times on output. It is the most expensive model on the platform, four times `/zerogpu-router:chat` on input and over three times on output. Prefer it when instruction following and tool calling matter more than price.
 
 Output is the assistant's answer as plain text. Relay the answer as-is — do not rewrite or expand it.
 

@@ -209,25 +209,26 @@ Pass `--json` for the raw data, or `--reset` to clear the history.
 
 The default herogpu chat skill. Handles long documents, multi-step instructions, and harder general-knowledge questions at a fraction of frontier-model cost.
 
-- **Model:** `gpt-oss-120b` (120B MoE, 131,072-token context)
-- **Wraps:** `zerogpu chat_completions -m gpt-oss-120b`
+- **Models:** `deepseek-v4.1-flash` (default, sparse MoE, 1,048,576-token context, function calling), `gpt-oss-120b` (`-m`, 120B MoE, 131,072-token context)
+- **Wraps:** `zerogpu chat_completions -m deepseek-v4.1-flash`
 - **When Claude auto-invokes:** you've signalled "use a herogpu model" or "don't use Claude for this" and the task isn't one of the specialized skills below.
 
 **Synopsis**
 
 ```
-/zerogpu-router:chat <text>
+/zerogpu-router:chat <text> [-m gpt-oss-120b]
 ```
 
 **Example**
 
 ```text
 /zerogpu-router:chat Summarize the trade-offs between optimistic and pessimistic locking, then recommend one for a high-contention inventory table.
+/zerogpu-router:chat Explain the CAP theorem in three sentences. -m gpt-oss-120b
 ```
 
-**Output:** the assistant's answer as plain text. The model emits a reasoning trace as well; Chat Completions returns it in a separate field, so only the final answer is printed.
+**Output:** the assistant's answer as plain text. Both models emit a reasoning trace as well; Chat Completions returns it in a separate field, so only the final answer is printed.
 
-Reach for `chat-qwen` for multilingual prompts. When the input exceeds this model's 131K context, use `chat-glm-5-3-flash` or `chat-deepseek-v4-1-flash` for code and agentic work, or `chat-gpt-4-1-mini` when instruction following and tool calling matter most — `glm-5.3-flash`, `deepseek-v4.1-flash`, and `gpt-4.1-mini` each carry a 1M-token context.
+The default costs \$0.10 / \$0.50 per 1M input/output tokens; `gpt-oss-120b` costs \$0.15 / \$0.60 over a 131K window, so pass `-m gpt-oss-120b` only when you want that model. Reach for `chat-qwen` for multilingual prompts. Over the same 1M-token window, `chat-inkling` costs half as much on input and output, `chat-glm-5-3-flash` three fifths as much on output for code and agentic work, and `chat-gpt-4-1-mini` four times as much on input and over three times on output when instruction following and tool calling matter most.
 
 ---
 
@@ -313,7 +314,7 @@ Z.ai's efficient open-weight model for coding and long-horizon agent work: hybri
 
 - **Model:** `glm-5.3-flash` (1,048,576-token context)
 - **Wraps:** `zerogpu chat_completions -m glm-5.3-flash`
-- **When Claude auto-invokes:** repo-scale code questions, long documents, and multi-step agent runs where the input is too large for `chat`'s 131K context and price matters.
+- **When Claude auto-invokes:** repo-scale code questions, long documents, and multi-step agent runs where output price matters.
 
 **Synopsis**
 
@@ -355,7 +356,7 @@ OpenAI's fast, cost-efficient GPT-4.1 model: strong instruction following and to
 
 **Output:** the assistant's answer as plain text.
 
-At \$0.40 / \$1.60 per 1M input/output tokens this is the priciest of the 1M-context models — four times `chat-glm-5-3-flash` on input and over five times on output, and four times `chat-deepseek-v4-1-flash` on input and over three times on output. It is the most expensive model on the platform, roughly 2.7x `chat` on input and output alike.
+At \$0.40 / \$1.60 per 1M input/output tokens this is the priciest of the 1M-context models — four times `chat-glm-5-3-flash` on input and over five times on output, and four times `chat-deepseek-v4-1-flash` on input and over three times on output. It is the most expensive model on the platform, four times `chat` on input and over three times on output.
 
 ---
 
@@ -365,7 +366,7 @@ The cost-optimized model of OpenAI's GPT-5.6 family, for cost-sensitive, high-vo
 
 - **Model:** `gpt-5.6-luna` (272,000-token context)
 - **Wraps:** `zerogpu chat_completions -m gpt-5.6-luna`
-- **When Claude auto-invokes:** high-volume coding, chat, reasoning, RAG, summarization, and translation work that exceeds `chat`'s 131K context.
+- **When Claude auto-invokes:** high-volume coding, chat, reasoning, RAG, summarization, and translation work that wants a GPT-5.6 model.
 
 **Synopsis**
 
@@ -381,7 +382,7 @@ The cost-optimized model of OpenAI's GPT-5.6 family, for cost-sensitive, high-vo
 
 **Output:** the assistant's answer as plain text. Its reasoning trace comes back in a separate field and is not printed.
 
-At \$0.20 / \$1.20 per 1M input/output tokens it costs twice `chat-gpt-6-luna` on input and over twice on output, over the same 272K window, and a third more than `chat` on input with twice its output price. For a prompt that fits in 131K tokens, `chat` is cheaper on both.
+At \$0.20 / \$1.20 per 1M input/output tokens it costs twice `chat-gpt-6-luna` on input and over twice on output, over the same 272K window, and twice `chat` on input and over twice on output. `chat`, over a 1M-token window, is cheaper on both.
 
 ---
 
@@ -391,7 +392,7 @@ The most cost-efficient model in OpenAI's GPT-5.4 family, built for high-volume 
 
 - **Model:** `gpt-5.4-nano` (400,000-token context)
 - **Wraps:** `zerogpu chat_completions -m gpt-5.4-nano`
-- **When Claude auto-invokes:** throughput- and latency-sensitive prompts, routing and sub-agent steps, or extraction over inputs too large for `chat`'s 131K context.
+- **When Claude auto-invokes:** throughput- and latency-sensitive prompts, routing and sub-agent steps, or extraction over large inputs.
 
 **Synopsis**
 
@@ -417,7 +418,7 @@ The most efficient model of OpenAI's GPT-6 family, built for high-volume, cost-s
 
 - **Model:** `gpt-6-luna` (272,000-token context)
 - **Wraps:** `zerogpu chat_completions -m gpt-6-luna`
-- **When Claude auto-invokes:** high-volume coding, chat, reasoning, RAG, summarization, and translation work that exceeds `chat`'s 131K context and should cost as little as possible.
+- **When Claude auto-invokes:** high-volume coding, chat, reasoning, RAG, summarization, and translation work that wants a GPT-6 model at low cost.
 
 **Synopsis**
 
@@ -433,7 +434,7 @@ The most efficient model of OpenAI's GPT-6 family, built for high-volume, cost-s
 
 **Output:** the assistant's answer as plain text.
 
-At \$0.10 / \$0.50 per 1M input/output tokens it costs half `chat-gpt-5-6-luna` on input and under half on output, over the same 272K window, and two thirds of `chat` on input for a window twice as large. Prefer it over `chat-gpt-5-6-luna` unless the task specifically wants GPT-5.6's behaviour.
+At \$0.10 / \$0.50 per 1M input/output tokens it costs half `chat-gpt-5-6-luna` on input and under half on output, over the same 272K window, and the same as `chat` on input and output alike, over about a quarter of its window. Prefer it over `chat-gpt-5-6-luna` unless the task specifically wants GPT-5.6's behaviour.
 
 ---
 
@@ -469,7 +470,7 @@ Xiaomi's open-source foundation model over a 1M-token context, for everyday chat
 
 - **Model:** `mimo-v2.6-flash` (309B, 1,048,576-token context)
 - **Wraps:** `zerogpu chat_completions -m mimo-v2.6-flash`
-- **When Claude auto-invokes:** everyday chat and Q&A, long-document analysis, and agentic tool use over inputs too large for `chat`'s 131K context.
+- **When Claude auto-invokes:** everyday chat and Q&A, long-document analysis, and agentic tool use over long inputs.
 
 **Synopsis**
 
@@ -485,7 +486,7 @@ Xiaomi's open-source foundation model over a 1M-token context, for everyday chat
 
 **Output:** the assistant's answer as plain text. Its reasoning trace comes back in a separate field and is not printed.
 
-At \$0.10 / \$0.28 per 1M input/output tokens it matches `chat-glm-5-3-flash` on input and costs marginally less on output, and is two thirds of `chat` on input and under half on output.
+At \$0.10 / \$0.28 per 1M input/output tokens it matches `chat-glm-5-3-flash` on input and costs marginally less on output, and matches `chat` on input at just over half its output price.
 
 ---
 
@@ -511,7 +512,7 @@ Thinking Machines Lab's open-weight multimodal looped transformer, and the cheap
 
 **Output:** the assistant's answer as plain text. Its reasoning trace comes back in a separate field and is not printed.
 
-At \$0.05 / \$0.25 per 1M input/output tokens it is the cheapest of the 1M-context models — half `chat-glm-5-3-flash` on input and five sixths of it on output, and a third of `chat` on input and under half on output. The model also understands images, but this skill sends the request as text through `chat_completions`, so image prompts are out of its reach.
+At \$0.05 / \$0.25 per 1M input/output tokens it is the cheapest of the 1M-context models — half `chat-glm-5-3-flash` on input and five sixths of it on output, and half `chat` on input and output alike. The model also understands images, but this skill sends the request as text through `chat_completions`, so image prompts are out of its reach.
 
 ---
 
@@ -537,7 +538,7 @@ Bonsai 2 27B, PrismML's reasoning model derived from Qwen3.8-27B, with coding, m
 
 **Output:** the assistant's answer as plain text. Its reasoning trace comes back in a separate field and is not printed.
 
-At \$0.10 / \$0.60 per 1M input/output tokens it is two thirds of `chat` on input and the same on output, for twice its window. The model also understands images, but this skill sends the request as text, so image prompts are out of its reach.
+At \$0.10 / \$0.60 per 1M input/output tokens it matches `chat` on input and costs a fifth more on output, over about a quarter of its window. The model also understands images, but this skill sends the request as text, so image prompts are out of its reach.
 
 ---
 
@@ -589,35 +590,7 @@ Google DeepMind's instruction-tuned Gemma 4 Mixture-of-Experts model, the cheape
 
 **Output:** the assistant's answer as plain text. Its reasoning trace comes back in a separate field and is not printed.
 
-At \$0.10 / \$0.40 per 1M input/output tokens it costs half `chat-gemma` on input and the same on output, and two thirds of `chat` on input and output alike, for twice its window.
-
----
-
-### `/zerogpu-router:chat-unlimited-ocr`
-
-OCR and document parsing: PDFs, scans, and images to clean Markdown, including tables, forms, and long multi-page documents.
-
-- **Model:** `unlimited-ocr` (3B, Baidu)
-- **Wraps:** `zerogpu chat_completions -m unlimited-ocr`
-- **When Claude auto-invokes:** "OCR this", "parse this PDF", invoices, receipts, contracts, forms, tables, books, and reports.
-
-**Synopsis**
-
-```
-/zerogpu-router:chat-unlimited-ocr <request>
-```
-
-**Example**
-
-```text
-/zerogpu-router:chat-unlimited-ocr Parse this scanned invoice into Markdown.
-```
-
-**Output:** the model's response as the API returns it — the document as Markdown.
-
-At \$0.001 per page it bills nothing per token.
-
-This skill sends the request as text, which is what `zerogpu chat_completions` carries, so it cannot upload a PDF or image on its own: the document has to be supplied in the form the herogpu API accepts for this model. See [docs.herogpu.com](https://docs.herogpu.com).
+At \$0.10 / \$0.40 per 1M input/output tokens it costs half `chat-gemma` on input and the same on output, and matches `chat` on input at four fifths of its output price, over about a quarter of its window.
 
 ---
 
@@ -643,7 +616,7 @@ Turn a request into a tool decision: which tool to call and the inputs to call i
 
 **Output:** the model's decision as plain text — the tool it selected and the inputs it generated, or `NO_TOOL`.
 
-At \$0.04 per 1M input tokens, billing nothing on output, it costs about a quarter of `chat` on input, small enough to sit in front of every turn of an agent loop.
+At \$0.04 per 1M input tokens, billing nothing on output, it costs two fifths of `chat` on input, small enough to sit in front of every turn of an agent loop.
 
 ---
 
@@ -866,32 +839,6 @@ At \$0.01 per 1M input tokens, billing nothing on output, it is the cheapest cla
 
 ---
 
-### `/zerogpu-router:classify-d1-2`
-
-Answer named yes/no, choice, and score questions about a passage in a single forward pass, with calibrated probabilities and no generated text.
-
-- **Model:** `d1.2` (LiquidAI, 65,536-token context)
-- **Wraps:** `zerogpu chat_completions -m d1.2`
-- **When Claude auto-invokes:** intent classification, agent routing, moderation, commercial-intent detection, triage, and LLM-as-a-judge checks.
-
-**Synopsis**
-
-```
-/zerogpu-router:classify-d1-2 <text>
-```
-
-**Example**
-
-```text
-/zerogpu-router:classify-d1-2 "I was charged twice for my October subscription."
-```
-
-**Output:** for each question, P(yes), the chosen option with its confidence and full probabilities, or a score on 2 to 10 ordered levels.
-
-At \$0.04 per 1M input tokens, billing nothing on output. The herogpu API documents this model under its `/v1/systemone` endpoint, while this skill sends the request through `zerogpu chat_completions`. It does not chat, stream, or call tools.
-
----
-
 ### `/zerogpu-router:extract-entities`
 
 Custom-label named-entity recognition. You define the entity labels; the model finds spans.
@@ -1099,7 +1046,7 @@ At \$0.05 / \$0.30 per 1M input/output tokens it costs a third of `summarize` on
 
 ---
 
-### `/zerogpu-router:summarize-gpt`
+### `/zerogpu-router:summarize-20b`
 
 Condense a passage into a short summary on the cheapest summarization model, OpenAI's open-weight reasoning model.
 
@@ -1110,13 +1057,13 @@ Condense a passage into a short summary on the cheapest summarization model, Ope
 **Synopsis**
 
 ```
-/zerogpu-router:summarize-gpt <text>
+/zerogpu-router:summarize-20b <text>
 ```
 
 **Example**
 
 ```text
-/zerogpu-router:summarize-gpt "The board met Thursday to review Q3 results..."
+/zerogpu-router:summarize-20b "The board met Thursday to review Q3 results..."
 ```
 
 **Output:** a short condensed summary string.
@@ -1309,14 +1256,14 @@ At \$0.015 per minute of generated audio, billed per second and rounded up, it c
 
 ## Skills reference
 
-Quick lookup table: all 40 skills at a glance.
+Quick lookup table: all 38 skills at a glance.
 
 | Skill | Purpose | Example |
 | --- | --- | --- |
 | `/zerogpu-router:signin` | Sign in and persist API key (manual only) | `/zerogpu-router:signin` |
 | `/zerogpu-router:status` | Show current sign-in status (manual only) | `/zerogpu-router:status` |
 | `/zerogpu-router:cost-savings` | Show cumulative savings vs. Claude (manual only) | `/zerogpu-router:cost-savings` |
-| `/zerogpu-router:chat <text>` | Default chat via `gpt-oss-120b` (131K context) | `/zerogpu-router:chat "Compare optimistic vs pessimistic locking."` |
+| `/zerogpu-router:chat <text> [-m …]` | Default chat via `deepseek-v4.1-flash` (1M context), or `gpt-oss-120b` | `/zerogpu-router:chat "Compare optimistic vs pessimistic locking."` |
 | `/zerogpu-router:chat-qwen <text>` | Heavier multilingual chat via `qwen3-30b-a3b-fp8` | `/zerogpu-router:chat-qwen "Explica los índices B-tree en dos frases."` |
 | `/zerogpu-router:chat-qwen3-6-35b-a3b <text>` | 35B MoE chat with structured output and tool calling via `qwen3.6-35b-a3b` | `/zerogpu-router:chat-qwen3-6-35b-a3b "Pull owner and severity out of each incident note, as JSON."` |
 | `/zerogpu-router:chat-deepseek-v4-1-flash <text>` | V4.1 Flash: 1M context with higher-effort reasoning via `deepseek-v4.1-flash` | `/zerogpu-router:chat-deepseek-v4-1-flash "Plan the migration to the new billing API."` |
@@ -1331,7 +1278,6 @@ Quick lookup table: all 40 skills at a glance.
 | `/zerogpu-router:chat-ternary <text>` | 27B reasoning, coding and math, 262K context via `ternary-bonsai-2-27b` | `/zerogpu-router:chat-ternary "How long is a 9:40 to 13:05 trip?"` |
 | `/zerogpu-router:chat-gemma <text>` | Dense Gemma 4, 262K context via `gemma-4-31b-it` | `/zerogpu-router:chat-gemma "Summarise this report in three bullets."` |
 | `/zerogpu-router:chat-gemma-4-26b-a4b-it <text>` | Cheaper Gemma 4 MoE, 262K context via `gemma-4-26b-a4b-it` | `/zerogpu-router:chat-gemma-4-26b-a4b-it "Translate this into French and Spanish."` |
-| `/zerogpu-router:chat-unlimited-ocr <request>` | OCR and document parsing to Markdown via `unlimited-ocr` | `/zerogpu-router:chat-unlimited-ocr "Parse this scanned invoice."` |
 | `/zerogpu-router:decide-tools <text>` | Pick a tool and generate its arguments via `zlm-v1-tool-decisions` | `/zerogpu-router:decide-tools "Will it rain in Austin this week?"` |
 | `/zerogpu-router:classify-iab <text>` | IAB taxonomy classification | `/zerogpu-router:classify-iab "The Lakers signed a new point guard."` |
 | `/zerogpu-router:classify-iab-enriched <text>` | IAB + topics/keywords/intent | `/zerogpu-router:classify-iab-enriched "Compare the Tesla Model Y and Hyundai Ioniq 5."` |
@@ -1339,14 +1285,13 @@ Quick lookup table: all 40 skills at a glance.
 | `/zerogpu-router:classify-zero-shot <text> -l …` | Zero-shot against custom labels | `/zerogpu-router:classify-zero-shot "fast laptop" -l positive -l negative` |
 | `/zerogpu-router:classify-structured <text> -s '…'` | Schema-based multi-axis classification | `/zerogpu-router:classify-structured "ticket text" -s '{"sentiment":["positive","negative"]}'` |
 | `/zerogpu-router:classify-decisions <text> -s '…'` | Dynamic-label decisions, intent and routing | `/zerogpu-router:classify-decisions "their payment failed" -s '{"intent":["payment_issue","refund"]}'` |
-| `/zerogpu-router:classify-d1-2 <text>` | Yes/no, choice and score questions via `d1.2` | `/zerogpu-router:classify-d1-2 "I was charged twice this month."` |
 | `/zerogpu-router:extract-entities <text> -l …` | Custom-label NER | `/zerogpu-router:extract-entities "Tim Cook met Sundar Pichai in Cupertino." -l person -l location` |
 | `/zerogpu-router:extract-entities-multi <text> -l …` | Custom-label NER for non-English text | `/zerogpu-router:extract-entities-multi "Tim Cook traf Sundar Pichai in Cupertino." -l person -l location` |
 | `/zerogpu-router:extract-json <text> -s '…'` | Schema-driven JSON extraction | `/zerogpu-router:extract-json "..." -s '{"contact":["name::str::Full name"]}'` |
 | `/zerogpu-router:extract-signals <text>` | Topics, keywords, intent and other contextual signals | `/zerogpu-router:extract-signals "How can I pay using my credit card?"` |
 | `/zerogpu-router:summarize <text>` | Summarize with `llama-3.1-8b-instruct-fast` | `/zerogpu-router:summarize "The board met Thursday to review Q3 results..."` |
 | `/zerogpu-router:summarize-llama-3-2-3b <text>` | Cheaper summaries with `llama-3.2-3b-instruct-fast` | `/zerogpu-router:summarize-llama-3-2-3b "The board met Thursday to review Q3 results..."` |
-| `/zerogpu-router:summarize-gpt <text>` | Cheapest summaries with `gpt-oss-20b` | `/zerogpu-router:summarize-gpt "The board met Thursday to review Q3 results..."` |
+| `/zerogpu-router:summarize-20b <text>` | Cheapest summaries with `gpt-oss-20b` | `/zerogpu-router:summarize-20b "The board met Thursday to review Q3 results..."` |
 | `/zerogpu-router:moderate <text>` | Safety verdict across OpenAI's 13 categories | `/zerogpu-router:moderate "Screen this user comment before we publish it."` |
 | `/zerogpu-router:moderate-llama <text>` | Safe/unsafe verdict with policy categories via `llama-guard-4-12b` | `/zerogpu-router:moderate-llama "Screen this whole support transcript."` |
 | `/zerogpu-router:embed <text> [-m …]` | 384-dim embedding for search, RAG, dedupe | `/zerogpu-router:embed "Herogpu runs inference at the edge." -m bge-small-en-v1.5` |
