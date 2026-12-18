@@ -135,15 +135,13 @@ Full walkthrough (prerequisites, every skill documented in detail, troubleshooti
 
 ## Routes
 
-Herogpu Router exposes thirty-two auto-invoked skills: twenty-nine task routes and three account utilities.
+Herogpu Router exposes thirty-eight auto-invoked skills: thirty-five task routes and three account utilities.
 
 **Chat and generation**
 
 | Skill | Workload | Model |
 |---|---|---|
 | `chat` | Default chat: long context, multi-step instructions | `deepseek-v4.1-flash`, `gpt-oss-120b` |
-| `chat-liquid` | Fastest, cheapest chat replies | `LFM2.5-1.2B-Instruct` |
-| `chat-thinking` | Short chat replies with a visible reasoning trace | `LFM2.5-1.2B-Thinking` |
 | `chat-qwen` | Multilingual chat, 100+ languages | `qwen3-30b-a3b-fp8` |
 | `chat-qwen3-6-35b-a3b` | Multimodal chat over text, images, and video | `qwen3.6-35b-a3b` |
 | `chat-deepseek-v4-1-flash` | 1M-token context with higher-effort reasoning and function calling | `deepseek-v4.1-flash` |

@@ -1,5 +1,36 @@
 # Changelog
 
+## 5.3.0
+
+Model catalog sync: the ZeroGPU API stopped serving `LFM2.5-1.2B-Instruct` and `LFM2.5-1.2B-Thinking`, so `chat-liquid` and `chat-thinking` are gone — they failed on every call — and eight models it now serves get skills, among them three more 1M-token chat models and a cheaper summarizer. `chat` now calls `deepseek-v4.1-flash` by default, with `gpt-oss-120b` still available through `-m`. `d1.2` (served only on `/v1/systemone`) and `unlimited-ocr` (which needs a document sent as a file part) cannot be called correctly through the `zerogpu` CLI yet, so they get no skill. Several prices had also moved: `chat-deepseek-v4-1-flash` was advertising three times its real input price, and `decide-tools`, `extract-signals`, and `moderate` now bill nothing on output, which changes how they compare to the models around them. Skill names and arguments are unchanged apart from the notes below.
+
+### Added
+
+- **`chat-deepseek`.** Calls `deepseek-v4.1-flash-1017`, the pinned 1017 snapshot of DeepSeek V4.1 Flash, so outputs stay stable — the same 1,048,576-token context and \$0.10 / \$0.50 per 1M input/output tokens as `chat-deepseek-v4-1-flash`.
+- **`chat-mimo`.** Calls `mimo-v2.6-flash`, Xiaomi's open-source 309B foundation model, for everyday chat, long-document analysis, agentic tool use, and fast high-volume inference over a 1,048,576-token context, at \$0.10 / \$0.28 per 1M input/output tokens.
+- **`chat-inkling`.** Calls `inkling-2-mini`, Thinking Machines Lab's open-weight multimodal looped transformer (3.4B active of 26.4B), for agentic tool use, long documents, and high-volume chat over a 1,048,576-token context. At \$0.05 / \$0.25 per 1M input/output tokens it is now the cheapest 1M-context model on the platform. The skill sends text, so image prompts are out of its reach.
+- **`chat-ternary`.** Calls `ternary-bonsai-2-27b`, PrismML's 27B reasoning model derived from Qwen3.8-27B, for coding, mathematics, tool calling, and long-document reasoning over a 262,144-token context, at \$0.10 / \$0.60 per 1M input/output tokens.
+- **`chat-gemma` and `chat-gemma-4-26b-a4b-it`.** Call Google DeepMind's Gemma 4 instruct models over a 262,144-token context: `gemma-4-31b-it` (31B dense, \$0.20 / \$0.40 per 1M input/output tokens) for general assistant tasks and summarisation, and `gemma-4-26b-a4b-it` (25.2B MoE, \$0.10 / \$0.40) at half the input price.
+- **`summarize-20b`.** Calls `gpt-oss-20b`, OpenAI's open-weight 21B (3.6B active) reasoning model, with the same summarization prompt and 131,072-token context as `zerogpu-summarize`. At \$0.02 / \$0.10 per 1M input/output tokens it is the cheapest summarizer, under a seventh of `zerogpu-summarize` on input.
+- **`speak-chatterbox`.** Calls `chatterbox`, the original 0.5B Resemble AI Chatterbox model, for expressive English text-to-speech with zero-shot voice cloning. \$0.015 per minute of generated audio, half again as much as `zerogpu-speak`, billing nothing per token.
+- Task-specific skill count goes from 29 to 37 with these eight — 27 to 35 net of the removals below.
+
+### Changed
+
+- **`chat` calls `deepseek-v4.1-flash` by default, not `gpt-oss-120b`.** The default is now \$0.10 / \$0.50 per 1M input/output tokens over a 1,048,576-token context with function calling, rather than \$0.15 / \$0.60 over 131,072 tokens. Pass `-m gpt-oss-120b` to keep the old model. Every skill that priced itself against `chat` was recomputed against the new default: the chat skills now range from half its price (`chat-inkling`) to four times it on input (`chat-gpt-4-1-mini`), and `decide-tools` costs two fifths of it on input.
+- **`chat-deepseek-v4-1-flash`: \$0.10 / \$0.50 per 1M input/output tokens, not \$0.30 / \$1.20.** Corrected in its description, which the agent matches on, and in the README. It is now the model `chat` calls by default, matches `chat-glm-5-3-flash` on input, and is a quarter of `chat-gpt-4-1-mini` on input.
+- **`chat-glm-5-3-flash`: \$0.10 / \$0.30 per 1M input/output tokens, not \$0.10 / \$0.35.** It no longer calls itself the cheapest 1M-context model — `chat-inkling` is — and its description now compares it with `chat-deepseek-v4-1-flash` on the new prices.
+- **`chat-gpt-4-1-mini` no longer compares itself with "the three 1M-context models" or the 1.2B edge models.** It is still the priciest 1M-context model and the most expensive model on the platform; its ratios against `chat-glm-5-3-flash` and `chat-deepseek-v4-1-flash` were recomputed.
+- **`classify-decisions`: \$0.01 per 1M input tokens, not \$0.004.** Still the cheapest classifier on the platform, now half `classify-structured` on input rather than a fifth.
+- **`decide-tools`: \$0.04 per 1M input tokens and nothing on output, not \$0.05 / \$0.15.** About a quarter of `chat` on input.
+- **`extract-signals`: \$0.02 per 1M input tokens and nothing on output, not \$0.04 / \$0.10.**
+- **`moderate`: \$0.04 per 1M input tokens and nothing on output, not \$0.10 / \$0.15.** `moderate-llama` (\$0.18 / \$0.18) now costs four and a half times as much on input rather than under twice.
+- **`chat` and `chat-qwen` no longer point to `chat-liquid`, `chat-thinking`, or the 1.2B edge models.**
+
+### Removed
+
+- **`chat-liquid` and `chat-thinking`.** `LFM2.5-1.2B-Instruct` and `LFM2.5-1.2B-Thinking` are no longer served by the ZeroGPU API, so both skills failed on every call. Task-specific skill count goes from 29 to 27 before the additions above.
+
 ## 5.2.0
 
 Model catalog sync: the ZeroGPU API no longer serves four models the plugin called, so `chat-deepseek`, `chat-glm`, `extract-pii`, and `redact-pii` are gone — they failed on every call — and twelve models it now serves get skills: the GPT-4.1, GPT-5.4, GPT-5.6, and GPT-6 chat lines, `glm-5.3-flash`, `qwen3.6-35b-a3b`, a cheaper summarizer, multilingual entity extraction, decision routing, tool selection, and speech in both directions. `moderate` and `extract-signals` were quoting prices a fifth and a half of what the API charges, and `chat` was still sending long inputs to two models that no longer exist. Skill names and arguments are unchanged apart from the notes below.
