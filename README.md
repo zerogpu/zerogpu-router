@@ -135,7 +135,7 @@ Full walkthrough (prerequisites, every skill documented in detail, troubleshooti
 
 ## Routes
 
-Herogpu Router exposes thirty-eight auto-invoked skills: thirty-five task routes and three account utilities.
+Herogpu Router exposes thirty-nine auto-invoked skills: thirty-six task routes and three account utilities.
 
 **Chat and generation**
 
