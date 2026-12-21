@@ -135,7 +135,7 @@ Full walkthrough (prerequisites, every skill documented in detail, troubleshooti
 
 ## Routes
 
-Herogpu Router exposes thirty-eight auto-invoked skills: thirty-five task routes and three account utilities.
+Herogpu Router exposes thirty-nine auto-invoked skills: thirty-six task routes and three account utilities.
 
 **Chat and generation**
 
@@ -151,6 +151,7 @@ Herogpu Router exposes thirty-eight auto-invoked skills: thirty-five task routes
 | `chat-gpt-5-4-nano` | High-volume, latency-sensitive routing and extraction, 400K-token context | `gpt-5.4-nano` |
 | `chat-gpt-6-luna` | Most efficient GPT-6, 272K-token context | `gpt-6-luna` |
 | `chat-deepseek` | Pinned DeepSeek V4.1 Flash snapshot, 1M-token context | `deepseek-v4.1-flash-1017` |
+| `chat-deepseek-v4-1-flash-1214` | Pinned December 14 DeepSeek V4.1 Flash update for coding agents, 1M-token context | `deepseek-v4.1-flash-1214` |
 | `chat-mimo` | Everyday chat, long documents and agentic tool use, 1M-token context | `mimo-v2.6-flash` |
 | `chat-inkling` | Agentic and high-volume chat, cheapest 1M-token context | `inkling-2-mini` |
 | `chat-ternary` | Reasoning, coding and math, 262K-token context | `ternary-bonsai-2-27b` |

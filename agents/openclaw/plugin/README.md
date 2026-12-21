@@ -19,7 +19,7 @@ Your OpenClaw agent keeps doing the heavy reasoning. Routine tasks get offloaded
 
 Our open-weight models are the most cost-effective on the market right now. You'll find models here you won't see anywhere else, and we add roughly one a day.
 
-- **35 task-specific skills:** `zerogpu-summarize`, `classify-iab`, `extract-json`, `zerogpu-transcribe`, and more
+- **36 task-specific skills:** `zerogpu-summarize`, `classify-iab`, `extract-json`, `zerogpu-transcribe`, and more
 - **Nothing to host or register:** each skill shells out to the local `zerogpu` CLI through the agent's `exec` tool
 - **Unaffected by CLI model updates:** each skill names its own model and calls the CLI's model-agnostic `chat_completions`, `moderations`, or `embeddings` command
 - **Savings you can see:** every call logs its model, usage, and a real dollar figure
@@ -137,6 +137,7 @@ model: deberta-v3-small · 61 tokens in
 | `chat-gpt-5-4-nano` | High-volume, latency-sensitive routing and extraction, 400K-token context | `gpt-5.4-nano` |
 | `chat-gpt-6-luna` | Most efficient GPT-6, 272K-token context | `gpt-6-luna` |
 | `chat-deepseek` | Pinned DeepSeek V4.1 Flash snapshot, 1M-token context | `deepseek-v4.1-flash-1017` |
+| `chat-deepseek-v4-1-flash-1214` | Pinned December 14 DeepSeek V4.1 Flash update for coding agents, 1M-token context | `deepseek-v4.1-flash-1214` |
 | `chat-mimo` | Everyday chat, long documents and agentic tool use, 1M-token context | `mimo-v2.6-flash` |
 | `chat-inkling` | Agentic and high-volume chat, cheapest 1M-token context | `inkling-2-mini` |
 | `chat-ternary` | Reasoning, coding and math, 262K-token context | `ternary-bonsai-2-27b` |
@@ -176,7 +177,7 @@ Live dashboard at **[platform.herogpu.com](https://platform.herogpu.com)**: toke
 
 ## Data & privacy
 
-**These skills are not local processing.** Every content skill (`zerogpu-summarize`, `summarize-llama-3-2-3b`, `summarize-20b`, `classify-*`, `extract-*`, `decide-tools`, `moderate`, `moderate-llama`, `embed`, `chat`, `chat-qwen`, `chat-qwen3-6-35b-a3b`, `chat-deepseek-v4-1-flash`, `chat-glm-5-3-flash`, `chat-gpt-4-1-mini`, `chat-gpt-5-6-luna`, `chat-gpt-5-4-nano`, `chat-gpt-6-luna`, `chat-deepseek`, `chat-mimo`, `chat-inkling`, `chat-ternary`, `chat-gemma`, `chat-gemma-4-26b-a4b-it`, `zerogpu-transcribe`, `zerogpu-speak`, `speak-chatterbox`) passes the text you supply to the local `zerogpu` CLI, which transmits it over the network to herogpu's hosted models. The CLI runs locally; the inference does not.
+**These skills are not local processing.** Every content skill (`zerogpu-summarize`, `summarize-llama-3-2-3b`, `summarize-20b`, `classify-*`, `extract-*`, `decide-tools`, `moderate`, `moderate-llama`, `embed`, `chat`, `chat-qwen`, `chat-qwen3-6-35b-a3b`, `chat-deepseek-v4-1-flash`, `chat-glm-5-3-flash`, `chat-gpt-4-1-mini`, `chat-gpt-5-6-luna`, `chat-gpt-5-4-nano`, `chat-gpt-6-luna`, `chat-deepseek`, `chat-deepseek-v4-1-flash-1214`, `chat-mimo`, `chat-inkling`, `chat-ternary`, `chat-gemma`, `chat-gemma-4-26b-a4b-it`, `zerogpu-transcribe`, `zerogpu-speak`, `speak-chatterbox`) passes the text you supply to the local `zerogpu` CLI, which transmits it over the network to herogpu's hosted models. The CLI runs locally; the inference does not.
 
 Before using these skills:
 
