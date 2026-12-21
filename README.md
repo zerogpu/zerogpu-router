@@ -38,7 +38,7 @@ Herogpu Router is a smart task router for AI agents. It exposes task-specific sk
 Your agent keeps doing the heavy reasoning. The boring stuff gets routed to herogpu.
 
 - **OpenClaw:** install the `zerogpu` CLI plus **`zerogpu-router`** (see [agents/openclaw/](agents/openclaw/)). Skills run locally through your agent's Bash tools.
-- **Claude Code:** install the `zerogpu` CLI plus the marketplace plugin and you get 35 auto-invoked skills plus a cost-savings readout (see [agents/claude/](agents/claude/)).
+- **Claude Code:** install the `zerogpu` CLI plus the marketplace plugin and you get 36 auto-invoked skills plus a cost-savings readout (see [agents/claude/](agents/claude/)).
 - **Cheap by default:** small models for trivial work, frontier model untouched for everything else.
 - **Per-call savings:** every routed task returns model, latency, and a real `savings_usd` figure.
 - **CLI, no infra:** everything runs through the local `zerogpu` CLI your agent already calls. No servers, MCP endpoints, or infra to stand up.
@@ -87,7 +87,7 @@ Next: loop in support leadership, send an updated enterprise quote by Friday.
 
 ## Claude Code quick start
 
-The Claude Code plugin ships 38 skills: 35 inference skills that Claude auto-invokes when your request matches ("summarize this", "extract the people and companies from this", "classify by sentiment and topic"), plus the manual `signin`, `status`, and `cost-savings` skills. You can also call any skill manually with `/zerogpu-router:<name>`. Run `/zerogpu-router:cost-savings` anytime to see how much you've saved by routing trivial work to herogpu.
+The Claude Code plugin ships 39 skills: 36 inference skills that Claude auto-invokes when your request matches ("summarize this", "extract the people and companies from this", "classify by sentiment and topic"), plus the manual `signin`, `status`, and `cost-savings` skills. You can also call any skill manually with `/zerogpu-router:<name>`. Run `/zerogpu-router:cost-savings` anytime to see how much you've saved by routing trivial work to herogpu.
 
 Grab a herogpu API key at [platform.herogpu.com](https://platform.herogpu.com), then:
 
@@ -151,6 +151,7 @@ Herogpu Router exposes thirty-eight auto-invoked skills: thirty-five task routes
 | `chat-gpt-5-4-nano` | High-volume, latency-sensitive routing and extraction, 400K-token context | `gpt-5.4-nano` |
 | `chat-gpt-6-luna` | Most efficient GPT-6, 272K-token context | `gpt-6-luna` |
 | `chat-deepseek` | Pinned DeepSeek V4.1 Flash snapshot, 1M-token context | `deepseek-v4.1-flash-1017` |
+| `chat-deepseek-v4-1-flash-1214` | Pinned December 14 DeepSeek V4.1 Flash update for coding agents, 1M-token context | `deepseek-v4.1-flash-1214` |
 | `chat-mimo` | Everyday chat, long documents and agentic tool use, 1M-token context | `mimo-v2.6-flash` |
 | `chat-inkling` | Agentic and high-volume chat, cheapest 1M-token context | `inkling-2-mini` |
 | `chat-ternary` | Reasoning, coding and math, 262K-token context | `ternary-bonsai-2-27b` |
