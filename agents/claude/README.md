@@ -464,6 +464,32 @@ At \$0.10 / \$0.50 per 1M input/output tokens it matches `chat-deepseek-v4-1-fla
 
 ---
 
+### `/zerogpu-router:chat-deepseek-v4-1-flash-1214`
+
+DeepSeek's December 14 update of V4.1 Flash for coding agents and computer use, pinned so outputs stay stable: the same 1M-token context as V4.1 Flash.
+
+- **Model:** `deepseek-v4.1-flash-1214` (1,048,576-token context)
+- **Wraps:** `zerogpu chat_completions -m deepseek-v4.1-flash-1214`
+- **When Claude auto-invokes:** coding-agent work, large codebases, long documents, and multi-step agent tasks in a pipeline that wants the December 14 update and outputs that stay stable from run to run.
+
+**Synopsis**
+
+```
+/zerogpu-router:chat-deepseek-v4-1-flash-1214 <text>
+```
+
+**Example**
+
+```text
+/zerogpu-router:chat-deepseek-v4-1-flash-1214 Here is the whole service package. Plan the migration to the new billing API, step by step.
+```
+
+**Output:** the assistant's answer as plain text. Its reasoning trace comes back in a separate field and is not printed.
+
+At \$0.10 / \$0.50 per 1M input/output tokens it matches `chat-deepseek-v4-1-flash` and `chat-deepseek` on price and window; prefer it over `chat-deepseek` when the pipeline wants the December 14 update.
+
+---
+
 ### `/zerogpu-router:chat-mimo`
 
 Xiaomi's open-source foundation model over a 1M-token context, for everyday chat, long-document analysis, agentic tool use, and fast high-volume inference.
@@ -1256,7 +1282,7 @@ At \$0.015 per minute of generated audio, billed per second and rounded up, it c
 
 ## Skills reference
 
-Quick lookup table: all 38 skills at a glance.
+Quick lookup table: all 39 skills at a glance.
 
 | Skill | Purpose | Example |
 | --- | --- | --- |
@@ -1273,6 +1299,7 @@ Quick lookup table: all 38 skills at a glance.
 | `/zerogpu-router:chat-gpt-5-4-nano <text>` | High-volume, latency-sensitive routing and extraction, 400K context via `gpt-5.4-nano` | `/zerogpu-router:chat-gpt-5-4-nano "Route each of these tickets to a queue."` |
 | `/zerogpu-router:chat-gpt-6-luna <text>` | Most efficient GPT-6, 272K context via `gpt-6-luna` | `/zerogpu-router:chat-gpt-6-luna "Summarize this quarter's incident log."` |
 | `/zerogpu-router:chat-deepseek <text>` | Pinned DeepSeek V4.1 Flash snapshot, 1M context via `deepseek-v4.1-flash-1017` | `/zerogpu-router:chat-deepseek "Plan the migration to the new billing API."` |
+| `/zerogpu-router:chat-deepseek-v4-1-flash-1214 <text>` | Pinned December 14 DeepSeek V4.1 Flash update for coding agents, 1M context via `deepseek-v4.1-flash-1214` | `/zerogpu-router:chat-deepseek-v4-1-flash-1214 "Plan the migration to the new billing API."` |
 | `/zerogpu-router:chat-mimo <text>` | Xiaomi's 309B model, 1M context via `mimo-v2.6-flash` | `/zerogpu-router:chat-mimo "List every open question in this design doc."` |
 | `/zerogpu-router:chat-inkling <text>` | Cheapest 1M context, agentic and high-volume chat via `inkling-2-mini` | `/zerogpu-router:chat-inkling "Route each of these tickets to a queue."` |
 | `/zerogpu-router:chat-ternary <text>` | 27B reasoning, coding and math, 262K context via `ternary-bonsai-2-27b` | `/zerogpu-router:chat-ternary "How long is a 9:40 to 13:05 trip?"` |

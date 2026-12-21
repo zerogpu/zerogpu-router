@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.5.0
+
+Model catalog sync: the ZeroGPU API now serves `deepseek-v4.1-flash-1214`, DeepSeek's December 14 update of V4.1 Flash, so `chat-deepseek-v4-1-flash-1214` is new. `d1.2` and `unlimited-ocr` still cannot be called correctly through the `zerogpu` CLI, so they still get no skill. Skill names and outputs are unchanged apart from the notes below.
+
+### Added
+
+- **`chat-deepseek-v4-1-flash-1214`.** Calls `deepseek-v4.1-flash-1214`, DeepSeek's December 14 update of V4.1 Flash for coding agents and computer use, pinned so outputs stay stable — the same 1,048,576-token context and \$0.10 / \$0.50 per 1M input/output tokens as `chat-deepseek-v4-1-flash` and `chat-deepseek`. Skill count goes from 38 to 39.
+
 ## 3.4.0
 
 Model catalog sync against the dashboard API. The API stopped serving `LFM2.5-1.2B-Instruct` and `LFM2.5-1.2B-Thinking`, so `chat-liquid` and `chat-thinking` are gone. `chat` now calls `deepseek-v4.1-flash` by default, with `gpt-oss-120b` still available through `-m`. Eight of the ten models the API serves with no skill calling them get a skill, among them three more 1M-token chat models and a cheaper summarizer. `d1.2` (served only on `/v1/systemone`) and `unlimited-ocr` (which needs a document sent as a file part) cannot be called correctly through the `zerogpu` CLI yet, so they get no skill. Several prices had also moved: `chat-deepseek-v4-1-flash` was advertising three times its real input price, and `decide-tools`, `extract-signals`, and `moderate` now bill nothing on output, which changes how they compare to the models around them. Skill names and outputs are unchanged apart from the notes below.
