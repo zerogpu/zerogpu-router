@@ -356,7 +356,7 @@ OpenAI's fast, cost-efficient GPT-4.1 model: strong instruction following and to
 
 **Output:** the assistant's answer as plain text.
 
-At \$0.40 / \$1.60 per 1M input/output tokens this is the priciest of the 1M-context models — four times `chat-glm-5-3-flash` on input and over five times on output, and four times `chat-deepseek-v4-1-flash` on input and over three times on output. It is the most expensive model on the platform, four times `chat` on input and over three times on output.
+At \$0.40 / \$1.60 per 1M input/output tokens this is the priciest of the 1M-context models after `chat-ergo` — four times `chat-glm-5-3-flash` on input and over five times on output, and four times `chat-deepseek-v4-1-flash` on input and over three times on output. It is the second most expensive model on the platform, four times `chat` on input and over three times on output.
 
 ---
 
@@ -620,6 +620,60 @@ At \$0.10 / \$0.40 per 1M input/output tokens it costs half `chat-gemma` on inpu
 
 ---
 
+### `/zerogpu-router:chat-ergo`
+
+Amazon's open-weight 1.1T-parameter mixture-of-experts model, which always reasons, for long-horizon agentic and software work.
+
+- **Model:** `ergo-1.0` (MoE, 55B active of 1.1T total, 1,048,576-token context)
+- **Wraps:** `zerogpu chat_completions -m ergo-1.0`
+- **When Claude auto-invokes:** long-horizon agentic and software work over very large inputs, where capability matters more than price.
+
+**Synopsis**
+
+```
+/zerogpu-router:chat-ergo <text>
+```
+
+**Example**
+
+```text
+/zerogpu-router:chat-ergo Plan the migration to the new billing API, step by step, across every service that calls the old one.
+```
+
+**Output:** the assistant's answer as plain text.
+
+At \$1.00 / \$3.00 per 1M input/output tokens it is the priciest of the 1M-context models and the most expensive model on the platform — two and a half times `chat-gpt-4-1-mini` on input and nearly twice on output, and ten times `chat` on input and six times on output.
+
+---
+
+### `/zerogpu-router:chat-unlimited`
+
+Document parsing and OCR: PDFs, scanned documents, and images to clean Markdown, including tables, forms, and long multi-page documents.
+
+- **Model:** `unlimited-ocr` (3B)
+- **Wraps:** `zerogpu chat_completions -m unlimited-ocr`
+- **When Claude auto-invokes:** "OCR this", reading invoices, receipts, contracts, forms, tables, books, and reports into Markdown.
+
+**Synopsis**
+
+```
+/zerogpu-router:chat-unlimited <request>
+```
+
+**Example**
+
+```text
+/zerogpu-router:chat-unlimited Convert this scanned invoice to Markdown, keeping the line-item table.
+```
+
+**Output:** the model's response as the API returns it.
+
+At \$0.001 per page it bills nothing per token. It returns Markdown with HTML tables and LaTeX formulas, and reads long multi-page documents in a few passes.
+
+This skill sends the request as text, which is what `zerogpu chat_completions` carries, so it cannot upload a PDF or image on its own: the document has to be supplied in the form the herogpu API accepts for this model. See [docs.herogpu.com](https://docs.herogpu.com).
+
+---
+
 ### `/zerogpu-router:decide-tools`
 
 Turn a request into a tool decision: which tool to call and the inputs to call it with, in a single inference step, or `NO_TOOL` when none is needed.
@@ -862,6 +916,32 @@ Claude reads the arguments and runs the command itself, sending the heads as `me
 **Output:** a JSON object holding the chosen option per decision head.
 
 At \$0.01 per 1M input tokens, billing nothing on output, it is the cheapest classifier on the platform — half `classify-structured` on input. Use `classify-structured` for schema-shaped classification and this one for routing and triage at volume.
+
+---
+
+### `/zerogpu-router:classify-decisions-d1-2`
+
+LiquidAI's decision model: named yes/no, choice, and score questions about text, each answered in one forward pass with calibrated probabilities and no generated text.
+
+- **Model:** `d1.2` (65,536-token context)
+- **Wraps:** `zerogpu chat_completions -m d1.2`
+- **When Claude auto-invokes:** intent classification, agent routing, moderation, commercial-intent detection, triage, and LLM-as-a-judge checks.
+
+**Synopsis**
+
+```
+/zerogpu-router:classify-decisions-d1-2 <text>
+```
+
+**Example**
+
+```text
+/zerogpu-router:classify-decisions-d1-2 Is this message a refund request? "I was charged twice for my order and want my money back."
+```
+
+**Output:** the model's response as the API returns it.
+
+At \$0.04 per 1M input tokens, billing nothing on output, it costs four times `classify-decisions` on input. The herogpu API documents this model on `/v1/systemone`, while this skill sends the request through `chat_completions`; it does not chat, stream, or call tools.
 
 ---
 
@@ -1282,7 +1362,7 @@ At \$0.015 per minute of generated audio, billed per second and rounded up, it c
 
 ## Skills reference
 
-Quick lookup table: all 39 skills at a glance.
+Quick lookup table: all 42 skills at a glance.
 
 | Skill | Purpose | Example |
 | --- | --- | --- |
@@ -1305,6 +1385,8 @@ Quick lookup table: all 39 skills at a glance.
 | `/zerogpu-router:chat-ternary <text>` | 27B reasoning, coding and math, 262K context via `ternary-bonsai-2-27b` | `/zerogpu-router:chat-ternary "How long is a 9:40 to 13:05 trip?"` |
 | `/zerogpu-router:chat-gemma <text>` | Dense Gemma 4, 262K context via `gemma-4-31b-it` | `/zerogpu-router:chat-gemma "Summarise this report in three bullets."` |
 | `/zerogpu-router:chat-gemma-4-26b-a4b-it <text>` | Cheaper Gemma 4 MoE, 262K context via `gemma-4-26b-a4b-it` | `/zerogpu-router:chat-gemma-4-26b-a4b-it "Translate this into French and Spanish."` |
+| `/zerogpu-router:chat-ergo <text>` | Long-horizon agentic and software work, 1M context via `ergo-1.0` | `/zerogpu-router:chat-ergo "Plan the migration to the new billing API."` |
+| `/zerogpu-router:chat-unlimited <request>` | OCR and document parsing to Markdown via `unlimited-ocr` | `/zerogpu-router:chat-unlimited "Convert this scanned invoice to Markdown."` |
 | `/zerogpu-router:decide-tools <text>` | Pick a tool and generate its arguments via `zlm-v1-tool-decisions` | `/zerogpu-router:decide-tools "Will it rain in Austin this week?"` |
 | `/zerogpu-router:classify-iab <text>` | IAB taxonomy classification | `/zerogpu-router:classify-iab "The Lakers signed a new point guard."` |
 | `/zerogpu-router:classify-iab-enriched <text>` | IAB + topics/keywords/intent | `/zerogpu-router:classify-iab-enriched "Compare the Tesla Model Y and Hyundai Ioniq 5."` |
@@ -1312,6 +1394,7 @@ Quick lookup table: all 39 skills at a glance.
 | `/zerogpu-router:classify-zero-shot <text> -l …` | Zero-shot against custom labels | `/zerogpu-router:classify-zero-shot "fast laptop" -l positive -l negative` |
 | `/zerogpu-router:classify-structured <text> -s '…'` | Schema-based multi-axis classification | `/zerogpu-router:classify-structured "ticket text" -s '{"sentiment":["positive","negative"]}'` |
 | `/zerogpu-router:classify-decisions <text> -s '…'` | Dynamic-label decisions, intent and routing | `/zerogpu-router:classify-decisions "their payment failed" -s '{"intent":["payment_issue","refund"]}'` |
+| `/zerogpu-router:classify-decisions-d1-2 <text>` | Yes/no, choice and score questions via `d1.2` | `/zerogpu-router:classify-decisions-d1-2 "Is this a refund request? I was charged twice."` |
 | `/zerogpu-router:extract-entities <text> -l …` | Custom-label NER | `/zerogpu-router:extract-entities "Tim Cook met Sundar Pichai in Cupertino." -l person -l location` |
 | `/zerogpu-router:extract-entities-multi <text> -l …` | Custom-label NER for non-English text | `/zerogpu-router:extract-entities-multi "Tim Cook traf Sundar Pichai in Cupertino." -l person -l location` |
 | `/zerogpu-router:extract-json <text> -s '…'` | Schema-driven JSON extraction | `/zerogpu-router:extract-json "..." -s '{"contact":["name::str::Full name"]}'` |
