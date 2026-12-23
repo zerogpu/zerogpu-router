@@ -1,5 +1,20 @@
 # Changelog
 
+## 5.5.0
+
+Model catalog sync: the ZeroGPU API serves three models no skill called, and each now gets one — `ergo-1.0`, a 1M-token reasoning model for agentic and software work, `unlimited-ocr` for document OCR, and LiquidAI's `d1.2` decision model. `ergo-1.0` is now the most expensive model on the platform, so `chat-gpt-4-1-mini` no longer claims that title. Skill names and arguments are unchanged apart from the notes below.
+
+### Added
+
+- **`chat-ergo`.** Calls `ergo-1.0`, Amazon's open-weight 1.1T-parameter mixture-of-experts model (55B active), which always reasons, for long-horizon agentic and software work over a 1,048,576-token context, at \$1.00 / \$3.00 per 1M input/output tokens — the priciest 1M-context model and the most expensive model on the platform, ten times `chat` on input and six times on output.
+- **`chat-unlimited`.** Calls `unlimited-ocr`, Baidu's 3B Unlimited-OCR model, which turns PDFs, scans, and images into clean Markdown with HTML tables and LaTeX formulas, at \$0.001 per page and nothing per token. The skill sends the request as text, so the document has to be supplied in the form the ZeroGPU API accepts; it cannot upload a local file.
+- **`classify-decisions-d1-2`.** Calls `d1.2`, LiquidAI's decision model and the successor to d1.1, which answers named yes/no, choice, and score questions in one forward pass with calibrated probabilities, for intent classification, agent routing, moderation, triage, and LLM-as-a-judge checks. A 65,536-token context at \$0.04 per 1M input tokens, billing nothing on output — four times `classify-decisions` on input. The API documents the model on `/v1/systemone`; the skill sends it through `chat_completions`.
+- Task-specific skill count goes from 36 to 39.
+
+### Changed
+
+- **`chat-gpt-4-1-mini` is the second most expensive model on the platform, not the most expensive.** Corrected in its description, which the agent matches on: `ergo-1.0` costs two and a half times as much on input and nearly twice on output, so `chat-gpt-4-1-mini` is now the priciest 1M-context model after `chat-ergo`.
+
 ## 5.4.0
 
 Model catalog sync: the ZeroGPU API now serves `deepseek-v4.1-flash-1214`, DeepSeek's December 14 update of V4.1 Flash, so `chat-deepseek-v4-1-flash-1214` is new. `d1.2` and `unlimited-ocr` still cannot be called correctly through the `zerogpu` CLI, so they still get no skill. Skill names and arguments are unchanged apart from the notes below.

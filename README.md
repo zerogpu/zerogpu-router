@@ -135,7 +135,7 @@ Full walkthrough (prerequisites, every skill documented in detail, troubleshooti
 
 ## Routes
 
-Herogpu Router exposes thirty-nine auto-invoked skills: thirty-six task routes and three account utilities.
+Herogpu Router exposes forty-two auto-invoked skills: thirty-nine task routes and three account utilities.
 
 **Chat and generation**
 
@@ -157,6 +157,8 @@ Herogpu Router exposes thirty-nine auto-invoked skills: thirty-six task routes a
 | `chat-ternary` | Reasoning, coding and math, 262K-token context | `ternary-bonsai-2-27b` |
 | `chat-gemma` | General assistant tasks and summarisation, 262K-token context | `gemma-4-31b-it` |
 | `chat-gemma-4-26b-a4b-it` | Cheaper Gemma 4 MoE chat, 262K-token context | `gemma-4-26b-a4b-it` |
+| `chat-ergo` | Long-horizon agentic and software work, 1M-token context | `ergo-1.0` |
+| `chat-unlimited` | OCR and document parsing of PDFs, scans and images to Markdown | `unlimited-ocr` |
 | `decide-tools` | Pick the right tool for a request and generate its arguments | `zlm-v1-tool-decisions` |
 | `summarize` | TL;DRs, abstracts, meeting note summaries | `llama-3.1-8b-instruct-fast` |
 | `summarize-llama-3-2-3b` | Cheaper summaries at 3B parameters | `llama-3.2-3b-instruct-fast` |
@@ -174,6 +176,7 @@ On OpenClaw this skill is named **`zerogpu-summarize`** — OpenClaw bundles its
 | `classify-zero-shot` | Classify against a flat label list | `deberta-v3-small` |
 | `classify-structured` | Multi-axis schema classification | `gliner2.5-base-v1` |
 | `classify-decisions` | Dynamic-label decisions, intent and routing | `gliner2.5-decide-v1` |
+| `classify-decisions-d1-2` | Yes/no, choice and score questions in one pass | `d1.2` |
 
 **Extraction and PII**
 
