@@ -38,7 +38,7 @@ Herogpu Router is a smart task router for AI agents. It exposes task-specific sk
 Your agent keeps doing the heavy reasoning. The boring stuff gets routed to herogpu.
 
 - **OpenClaw:** install the `zerogpu` CLI plus **`zerogpu-router`** (see [agents/openclaw/](agents/openclaw/)). Skills run locally through your agent's Bash tools.
-- **Claude Code:** install the `zerogpu` CLI plus the marketplace plugin and you get 36 auto-invoked skills plus a cost-savings readout (see [agents/claude/](agents/claude/)).
+- **Claude Code:** install the `zerogpu` CLI plus the marketplace plugin and you get 39 auto-invoked skills plus a cost-savings readout (see [agents/claude/](agents/claude/)).
 - **Cheap by default:** small models for trivial work, frontier model untouched for everything else.
 - **Per-call savings:** every routed task returns model, latency, and a real `savings_usd` figure.
 - **CLI, no infra:** everything runs through the local `zerogpu` CLI your agent already calls. No servers, MCP endpoints, or infra to stand up.
@@ -87,7 +87,7 @@ Next: loop in support leadership, send an updated enterprise quote by Friday.
 
 ## Claude Code quick start
 
-The Claude Code plugin ships 39 skills: 36 inference skills that Claude auto-invokes when your request matches ("summarize this", "extract the people and companies from this", "classify by sentiment and topic"), plus the manual `signin`, `status`, and `cost-savings` skills. You can also call any skill manually with `/zerogpu-router:<name>`. Run `/zerogpu-router:cost-savings` anytime to see how much you've saved by routing trivial work to herogpu.
+The Claude Code plugin ships 42 skills: 39 inference skills that Claude auto-invokes when your request matches ("summarize this", "extract the people and companies from this", "classify by sentiment and topic"), plus the manual `signin`, `status`, and `cost-savings` skills. You can also call any skill manually with `/zerogpu-router:<name>`. Run `/zerogpu-router:cost-savings` anytime to see how much you've saved by routing trivial work to herogpu.
 
 Grab a herogpu API key at [platform.herogpu.com](https://platform.herogpu.com), then:
 
@@ -157,6 +157,8 @@ Herogpu Router exposes thirty-nine auto-invoked skills: thirty-six task routes a
 | `chat-ternary` | Reasoning, coding and math, 262K-token context | `ternary-bonsai-2-27b` |
 | `chat-gemma` | General assistant tasks and summarisation, 262K-token context | `gemma-4-31b-it` |
 | `chat-gemma-4-26b-a4b-it` | Cheaper Gemma 4 MoE chat, 262K-token context | `gemma-4-26b-a4b-it` |
+| `chat-ergo` | Long-horizon agentic and software work, 1M-token context | `ergo-1.0` |
+| `chat-unlimited` | OCR and document parsing of PDFs, scans and images to Markdown | `unlimited-ocr` |
 | `decide-tools` | Pick the right tool for a request and generate its arguments | `zlm-v1-tool-decisions` |
 | `summarize` | TL;DRs, abstracts, meeting note summaries | `llama-3.1-8b-instruct-fast` |
 | `summarize-llama-3-2-3b` | Cheaper summaries at 3B parameters | `llama-3.2-3b-instruct-fast` |
@@ -174,6 +176,7 @@ On OpenClaw this skill is named **`zerogpu-summarize`** — OpenClaw bundles its
 | `classify-zero-shot` | Classify against a flat label list | `deberta-v3-small` |
 | `classify-structured` | Multi-axis schema classification | `gliner2.5-base-v1` |
 | `classify-decisions` | Dynamic-label decisions, intent and routing | `gliner2.5-decide-v1` |
+| `classify-decisions-d1-2` | Yes/no, choice and score questions in one pass | `d1.2` |
 
 **Extraction and PII**
 
